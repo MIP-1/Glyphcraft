@@ -1,0 +1,21 @@
+{
+  "meta": {
+    "utc_offset": "2026-11-21T12:23:07+0300",
+    "load": [
+      "8.40",
+      "6.28",
+      "4.49"
+    ]
+  },
+  "errors": [],
+  "history": {
+    "undo_entries": 60,
+    "json_bytes": 146434,
+    "history_text_bytes": 124653,
+    "heap_mb": 10,
+    "gzip_bytes": 1913,
+    "gzip_median_ms": 4,
+    "gunzip_median_ms": 1.9,
+    "roundtrip_identical": true
+  }
+}

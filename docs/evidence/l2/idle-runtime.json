@@ -1,0 +1,287 @@
+{
+  "meta": {
+    "utc_offset": "2026-11-21T12:35:05+0300",
+    "load": [
+      "5.36",
+      "4.34",
+      "4.13"
+    ]
+  },
+  "windows": {
+    "image_idle_10s": {
+      "renders": 0,
+      "renders_per_s": 0.0,
+      "render_p50": null,
+      "render_p95": null,
+      "render_max": null,
+      "interval_p50": null,
+      "interval_p95": null,
+      "longtasks": 0,
+      "longtask_ms": 0,
+      "longest_ms": 0,
+      "longtasks_over_50": 0,
+      "rvfc": 0,
+      "skipped_rvfc": 0,
+      "raf": 0,
+      "canvases": 0,
+      "canvas_per_render": 0.0,
+      "gid_n": 0,
+      "gid_ms": 0,
+      "gid_mb": 0.0,
+      "pid_n": 0,
+      "pid_ms": 0,
+      "draw_n": 0,
+      "draw_ms": 0,
+      "video_time": null,
+      "paused": null,
+      "backing": {
+        "w": 900,
+        "h": 600
+      },
+      "preview": {
+        "w": 900,
+        "h": 600,
+        "scale": 1
+      },
+      "full": {
+        "w": 900,
+        "h": 600
+      },
+      "source": {
+        "w": 900,
+        "h": 600,
+        "type": "image"
+      },
+      "status": null,
+      "heap_start_mb": 11.2,
+      "heap_end_mb": 11.2,
+      "heap_max_mb": 11.2,
+      "heap_samples": 12,
+      "url_live": 1,
+      "bitmaps": [
+        2,
+        0
+      ],
+      "cpu_s": 0.010000000000000231,
+      "wall_s": 10.000116109848022,
+      "cpu_cores": 0.0,
+      "cpu_ms_per_render": 10.0,
+      "rss_delta_mb": -29.61328125,
+      "video_start": null,
+      "video_advance": null,
+      "main_thread": {
+        "task_ms": 4.5,
+        "script_ms": 0.8,
+        "layout_ms": 0.0,
+        "style_ms": 0.0
+      },
+      "visibility": "visible"
+    },
+    "image_idle_60s": {
+      "renders": 0,
+      "renders_per_s": 0.0,
+      "render_p50": null,
+      "render_p95": null,
+      "render_max": null,
+      "interval_p50": null,
+      "interval_p95": null,
+      "longtasks": 0,
+      "longtask_ms": 0,
+      "longest_ms": 0,
+      "longtasks_over_50": 0,
+      "rvfc": 0,
+      "skipped_rvfc": 0,
+      "raf": 0,
+      "canvases": 0,
+      "canvas_per_render": 0.0,
+      "gid_n": 0,
+      "gid_ms": 0,
+      "gid_mb": 0.0,
+      "pid_n": 0,
+      "pid_ms": 0,
+      "draw_n": 0,
+      "draw_ms": 0,
+      "video_time": null,
+      "paused": null,
+      "backing": {
+        "w": 900,
+        "h": 600
+      },
+      "preview": {
+        "w": 900,
+        "h": 600,
+        "scale": 1
+      },
+      "full": {
+        "w": 900,
+        "h": 600
+      },
+      "source": {
+        "w": 900,
+        "h": 600,
+        "type": "image"
+      },
+      "status": null,
+      "heap_start_mb": 11.2,
+      "heap_end_mb": 11.2,
+      "heap_max_mb": 11.2,
+      "heap_samples": 62,
+      "url_live": 1,
+      "bitmaps": [
+        2,
+        0
+      ],
+      "cpu_s": 0.25,
+      "wall_s": 60.00017595291138,
+      "cpu_cores": 0.0,
+      "cpu_ms_per_render": 250.0,
+      "rss_delta_mb": -14.0625,
+      "video_start": null,
+      "video_advance": null,
+      "main_thread": {
+        "task_ms": 135.6,
+        "script_ms": 8.7,
+        "layout_ms": 0.0,
+        "style_ms": 0.0
+      }
+    },
+    "video_paused_10s": {
+      "renders": 0,
+      "renders_per_s": 0.0,
+      "render_p50": null,
+      "render_p95": null,
+      "render_max": null,
+      "interval_p50": null,
+      "interval_p95": null,
+      "longtasks": 0,
+      "longtask_ms": 0,
+      "longest_ms": 0,
+      "longtasks_over_50": 0,
+      "rvfc": 0,
+      "skipped_rvfc": 0,
+      "raf": 0,
+      "canvases": 0,
+      "canvas_per_render": 0.0,
+      "gid_n": 0,
+      "gid_ms": 0,
+      "gid_mb": 0.0,
+      "pid_n": 0,
+      "pid_ms": 0,
+      "draw_n": 0,
+      "draw_ms": 0,
+      "video_time": 0.382,
+      "paused": true,
+      "backing": {
+        "w": 1280,
+        "h": 720
+      },
+      "preview": {
+        "w": 1280,
+        "h": 720,
+        "scale": 1
+      },
+      "full": {
+        "w": 1280,
+        "h": 720
+      },
+      "source": {
+        "w": 1280,
+        "h": 720,
+        "type": "video"
+      },
+      "status": null,
+      "heap_start_mb": 11.2,
+      "heap_end_mb": 11.2,
+      "heap_max_mb": 11.2,
+      "heap_samples": 12,
+      "url_live": 1,
+      "bitmaps": [
+        2,
+        1
+      ],
+      "cpu_s": 0.010000000000000231,
+      "wall_s": 10.000113725662231,
+      "cpu_cores": 0.0,
+      "cpu_ms_per_render": 10.0,
+      "rss_delta_mb": -12.0390625,
+      "video_start": 0.38,
+      "video_advance": -0.0,
+      "main_thread": {
+        "task_ms": 9.1,
+        "script_ms": 1.4,
+        "layout_ms": 0.0,
+        "style_ms": 0.0
+      }
+    },
+    "background_paused_6s": {
+      "renders": 0,
+      "renders_per_s": 0.0,
+      "render_p50": null,
+      "render_p95": null,
+      "render_max": null,
+      "interval_p50": null,
+      "interval_p95": null,
+      "longtasks": 0,
+      "longtask_ms": 0,
+      "longest_ms": 0,
+      "longtasks_over_50": 0,
+      "rvfc": 0,
+      "skipped_rvfc": 0,
+      "raf": 0,
+      "canvases": 0,
+      "canvas_per_render": 0.0,
+      "gid_n": 0,
+      "gid_ms": 0,
+      "gid_mb": 0.0,
+      "pid_n": 0,
+      "pid_ms": 0,
+      "draw_n": 0,
+      "draw_ms": 0,
+      "video_time": 0.382,
+      "paused": true,
+      "backing": {
+        "w": 1280,
+        "h": 720
+      },
+      "preview": {
+        "w": 1280,
+        "h": 720,
+        "scale": 1
+      },
+      "full": {
+        "w": 1280,
+        "h": 720
+      },
+      "source": {
+        "w": 1280,
+        "h": 720,
+        "type": "video"
+      },
+      "status": null,
+      "heap_start_mb": 11.2,
+      "heap_end_mb": 11.2,
+      "heap_max_mb": 11.2,
+      "heap_samples": 8,
+      "url_live": 1,
+      "bitmaps": [
+        2,
+        1
+      ],
+      "cpu_s": 0.1899999999999995,
+      "wall_s": 6.000075101852417,
+      "cpu_cores": 0.03,
+      "cpu_ms_per_render": 190.0,
+      "rss_delta_mb": -49.32421875,
+      "video_start": 0.38,
+      "video_advance": -0.0,
+      "main_thread": {
+        "task_ms": 107.5,
+        "script_ms": 1.3,
+        "layout_ms": 0.0,
+        "style_ms": 0.0
+      },
+      "visibility": "visible"
+    }
+  },
+  "errors": []
+}

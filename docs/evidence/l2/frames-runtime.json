@@ -1,0 +1,227 @@
+{
+  "meta": {
+    "utc_offset": "2026-11-21T12:36:41+0300",
+    "load": [
+      "3.33",
+      "3.91",
+      "3.99"
+    ]
+  },
+  "cases": {
+    "720p-none": {
+      "renders": 5,
+      "total_ms": 257.1,
+      "render_ms": [
+        112.1,
+        51.2,
+        31.2,
+        26.4,
+        36.2
+      ],
+      "canvases": 0,
+      "getImageData": {
+        "n": 0,
+        "ms": 0,
+        "bytes": 0,
+        "per_render": 0.0
+      },
+      "putImageData": {
+        "n": 0,
+        "ms": 0,
+        "per_render": 0.0
+      },
+      "drawImage": {
+        "n": 0,
+        "ms": 0,
+        "per_render": 0.0
+      },
+      "heap_mb": 29.4,
+      "effects": [],
+      "size": "720p",
+      "median_render_ms": 36.2
+    },
+    "720p-light2": {
+      "renders": 5,
+      "total_ms": 332.1,
+      "render_ms": [
+        146.5,
+        58.9,
+        43.1,
+        44.1,
+        39.5
+      ],
+      "canvases": 0,
+      "getImageData": {
+        "n": 0,
+        "ms": 0,
+        "bytes": 0,
+        "per_render": 0.0
+      },
+      "putImageData": {
+        "n": 0,
+        "ms": 0,
+        "per_render": 0.0
+      },
+      "drawImage": {
+        "n": 0,
+        "ms": 0,
+        "per_render": 0.0
+      },
+      "heap_mb": 29.4,
+      "effects": [
+        "posterize",
+        "duotone"
+      ],
+      "size": "720p",
+      "median_render_ms": 44.1
+    },
+    "720p-heavy7": {
+      "renders": 5,
+      "total_ms": 5827.4,
+      "render_ms": [
+        1095.6,
+        1053.7,
+        1836.3,
+        879.1,
+        962.7
+      ],
+      "canvases": 0,
+      "getImageData": {
+        "n": 0,
+        "ms": 0,
+        "bytes": 0,
+        "per_render": 0.0
+      },
+      "putImageData": {
+        "n": 0,
+        "ms": 0,
+        "per_render": 0.0
+      },
+      "drawImage": {
+        "n": 0,
+        "ms": 0,
+        "per_render": 0.0
+      },
+      "heap_mb": 29.4,
+      "effects": [
+        "posterize",
+        "edges",
+        "sketch",
+        "emboss",
+        "blur",
+        "sharpen",
+        "oil"
+      ],
+      "size": "720p",
+      "median_render_ms": 1053.7
+    },
+    "1080p-none": {
+      "renders": 5,
+      "total_ms": 279.3,
+      "render_ms": [
+        98.2,
+        44.3,
+        44,
+        42.9,
+        49.9
+      ],
+      "canvases": 0,
+      "getImageData": {
+        "n": 0,
+        "ms": 0,
+        "bytes": 0,
+        "per_render": 0.0
+      },
+      "putImageData": {
+        "n": 0,
+        "ms": 0,
+        "per_render": 0.0
+      },
+      "drawImage": {
+        "n": 0,
+        "ms": 0,
+        "per_render": 0.0
+      },
+      "heap_mb": 29.4,
+      "effects": [],
+      "size": "1080p",
+      "median_render_ms": 44.3
+    },
+    "1080p-light2": {
+      "renders": 5,
+      "total_ms": 490.5,
+      "render_ms": [
+        247.7,
+        59.3,
+        61.9,
+        61.2,
+        60.3
+      ],
+      "canvases": 0,
+      "getImageData": {
+        "n": 0,
+        "ms": 0,
+        "bytes": 0,
+        "per_render": 0.0
+      },
+      "putImageData": {
+        "n": 0,
+        "ms": 0,
+        "per_render": 0.0
+      },
+      "drawImage": {
+        "n": 0,
+        "ms": 0,
+        "per_render": 0.0
+      },
+      "heap_mb": 29.4,
+      "effects": [
+        "posterize",
+        "duotone"
+      ],
+      "size": "1080p",
+      "median_render_ms": 61.2
+    },
+    "1080p-heavy7": {
+      "renders": 5,
+      "total_ms": 6731.8,
+      "render_ms": [
+        1329.2,
+        1308.2,
+        1442.8,
+        1317.7,
+        1333.8
+      ],
+      "canvases": 0,
+      "getImageData": {
+        "n": 0,
+        "ms": 0,
+        "bytes": 0,
+        "per_render": 0.0
+      },
+      "putImageData": {
+        "n": 0,
+        "ms": 0,
+        "per_render": 0.0
+      },
+      "drawImage": {
+        "n": 0,
+        "ms": 0,
+        "per_render": 0.0
+      },
+      "heap_mb": 29.4,
+      "effects": [
+        "posterize",
+        "edges",
+        "sketch",
+        "emboss",
+        "blur",
+        "sharpen",
+        "oil"
+      ],
+      "size": "1080p",
+      "median_render_ms": 1329.2
+    }
+  },
+  "errors": []
+}

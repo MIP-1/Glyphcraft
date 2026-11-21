@@ -3902,3 +3902,26 @@ compare-drag row in one run. Third-run G23: Chromium p50 delta 12.0 ms and
 Firefox 14 ms; fps ratio 0.90 / 0.83; pause p90 delta 14.8 / −12.9 ms;
 sharpness 8/8 cells. Two green runs from earlier the same day were standalone
 (`set5-run1-pass.log` and the 19:21 run) and are kept as history.
+
+### L2 — G5 grows from 170 to 174 checks (2026-11-21)
+
+G5's exact count is part of the gate: `tests/gate/run_gate.py` fails unless
+`tests/test_suite.py` prints exactly the expected number, so removing a check
+is a gate failure. L2 added four and raised the constant to **174**:
+
+| New check | What fails it |
+|---|---|
+| `idle image: no render while nothing changes` | any timer/rAF/render while the image state is idle (3 s window) |
+| `idle paused video: no render while paused` | any render while the video is explicitly paused (3 s window) |
+| `raster helper byte-identical to the inline path` | a drift between `rasterPixels()` and the pre-refactor draw/adjust/auto-levels/read sequence |
+| `no dead CSS class selectors` | a class selector in `style.css` that no source file references (would have caught `.btn-icon`, `.confirm-inline`, `.canvas-area.drag-over`) |
+
+The idle-video check first failed with 51 renders and `paused: false`: the suite
+left the video playing, so the renders were correct playback. The check now
+pauses before measuring; the app was not changed.
+
+L2's code changes (dead CSS, one `gcScratchContext` call instead of two inline
+copies of it, one `rasterPixels()` helper, and `.mjs` excluded from the publish
+build) are pixel-neutral and proved so by `golden_check.py` **200/200 exact
+(0/255)** plus `dist_smoke.py` (source and dist hash 4135467496). The numbers
+and the rejected experiments are in `docs/evidence/l2/report.md`.

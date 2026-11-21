@@ -1,0 +1,14 @@
+[idle] image: 0 renders
+[idle] image 60s: 0 renders
+[idle] paused video: 0 renders
+[idle] background: {'renders': 0, 'renders_per_s': 0.0, 'render_p50': None, 'render_p95': None, 'render_max': None, 'interval_p50': None, 'interval_p95': None, 'longtasks': 0, 'longtask_ms': 0, 'longest_ms': 0, 'longtasks_over_50': 0, 'rvfc': 0, 'skipped_rvfc': 0, 'raf': 0, 'canvases': 0, 'canvas_per_render': 0.0, 'gid_n': 0, 'gid_ms': 0, 'gid_mb': 0.0, 'pid_n': 0, 'pid_ms': 0, 'draw_n': 0, 'draw_ms': 0, 'video_time': 0.382, 'paused': True, 'backing': {'w': 1280, 'h': 720}, 'preview': {'w': 1280, 'h': 720, 'scale': 1}, 'full': {'w': 1280, 'h': 720}, 'source': {'w': 1280, 'h': 720, 'type': 'video'}, 'status': None, 'heap_start_mb': 11.2, 'heap_end_mb': 11.2, 'heap_max_mb': 11.2, 'heap_samples': 8, 'url_live': 1, 'bitmaps': [2, 1], 'cpu_s': 0.1899999999999995, 'wall_s': 6.000075101852417, 'cpu_cores': 0.03, 'cpu_ms_per_render': 190.0, 'rss_delta_mb': -49.32421875, 'video_start': 0.38, 'video_advance': -0.0, 'main_thread': {'task_ms': 107.5, 'script_ms': 1.3, 'layout_ms': 0.0, 'style_ms': 0.0}, 'visibility': 'visible'}
+wrote docs/evidence/l2/idle-runtime.json
+done in 95.8s
+[frames] 720p none: median 36.2ms over 5 renders getImageData/render 0.0
+[frames] 720p light2: median 44.1ms over 5 renders getImageData/render 0.0
+[frames] 720p heavy7: median 1053.7ms over 5 renders getImageData/render 0.0
+[frames] 1080p none: median 44.3ms over 5 renders getImageData/render 0.0
+[frames] 1080p light2: median 61.2ms over 5 renders getImageData/render 0.0
+[frames] 1080p heavy7: median 1329.2ms over 5 renders getImageData/render 0.0
+wrote docs/evidence/l2/frames-runtime.json
+done in 32.4s

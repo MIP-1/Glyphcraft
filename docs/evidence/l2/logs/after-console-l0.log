@@ -1,0 +1,9 @@
+wrote docs/evidence/l2/code-runtime.json (10.9s)
+wrote docs/evidence/l2/compress-runtime.json (8.2s)
+[stages] 720p none: render=65.78ms base=2.78ms srcDraw=2.2ms glyph=62.42ms fillText={'n': 2240, 'ms': 8.62} effects={}
+[stages] 720p light2: render=100.3ms base=72.38ms srcDraw=2.6ms glyph=27.5ms fillText={'n': 2240, 'ms': 8.32} effects={}
+[stages] 720p heavy7: render=921.58ms base=893.28ms srcDraw=0.9ms glyph=27.9ms fillText={'n': 2240, 'ms': 4.72} effects={'fx:edges': 35.48, 'fx:sketch': 46.62, 'fx:oil': 659.72, 'fx:emboss': 45.88, 'fx:blur': 31.98, 'fx:sharpen': 50.4}
+[stages] 1080p none: render=63.1ms base=9.26ms srcDraw=6.8ms glyph=53.48ms fillText={'n': 2240, 'ms': 7.32} effects={}
+[stages] 1080p light2: render=82.66ms base=65.1ms srcDraw=5.7ms glyph=17.36ms fillText={'n': 2240, 'ms': 5.24} effects={}
+[stages] 1080p heavy7: render=1367.08ms base=1331.42ms srcDraw=6.8ms glyph=35.42ms fillText={'n': 2240, 'ms': 4.96} effects={'fx:edges': 44.86, 'fx:sketch': 71.94, 'fx:oil': 999.76, 'fx:emboss': 71.52, 'fx:blur': 45.72, 'fx:sharpen': 71.68}
+wrote docs/evidence/l2/stages-runtime.json (33.9s)

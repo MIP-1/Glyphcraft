@@ -289,15 +289,7 @@ function renderScript(sourceCanvas, destCtx, destW, destH, opts) {
       .getImageData(0, 0, destW, destH);
     if (opts.autoLevels) autoLevelsData(imgData.data);
   } else {
-    const tmpCanvas = gcScratch("stage", destW, destH);
-    tmpCanvas.width = destW;
-    tmpCanvas.height = destH;
-    const tmpCtx = tmpCanvas.getContext("2d", { willReadFrequently: true });
-    tmpCtx.setTransform(1, 0, 0, 1, 0, 0);
-    tmpCtx.globalAlpha = 1;
-    tmpCtx.globalCompositeOperation = "source-over";
-    tmpCtx.filter = "none";
-    tmpCtx.clearRect(0, 0, destW, destH);
+    const { ctx: tmpCtx } = gcScratchContext("stage", destW, destH);
     tmpCtx.drawImage(sourceCanvas, 0, 0, destW, destH);
     if (!opts.preApplied) applyAdjustments(tmpCtx, destW, destH, opts.adj);
     imgData = tmpCtx.getImageData(0, 0, destW, destH);
@@ -378,10 +370,7 @@ function canvasToBlob(canvas, type, quality) {
   return new Promise(res => canvas.toBlob(res, type, quality));
 }
 
-function canvasToSvg(canvas, opts) {
-  const { offset, ramp, transparentBg, bgColor, colorMode, palette, monoColor } = opts;
-  const { cols, cellW, cellH, fontPx, rows } = scriptMetrics(canvas.width, canvas.height, opts.depth);
-
+function rasterPixels(canvas, opts) {
   const tmpCanvas = document.createElement("canvas");
   tmpCanvas.width = canvas.width;
   tmpCanvas.height = canvas.height;
@@ -389,8 +378,13 @@ function canvasToSvg(canvas, opts) {
   tmpCtx.drawImage(canvas, 0, 0);
   if (!opts.preApplied) applyAdjustments(tmpCtx, canvas.width, canvas.height, opts.adj);
   if (opts.autoLevels) autoLevels(tmpCanvas);
-  const imgData = tmpCtx.getImageData(0, 0, canvas.width, canvas.height);
-  const data = imgData.data;
+  return tmpCtx.getImageData(0, 0, canvas.width, canvas.height);
+}
+
+function canvasToSvg(canvas, opts) {
+  const { offset, ramp, transparentBg, bgColor, colorMode, palette, monoColor } = opts;
+  const { cols, cellW, cellH, fontPx, rows } = scriptMetrics(canvas.width, canvas.height, opts.depth);
+  const data = rasterPixels(canvas, opts).data;
 
   let svg = `<svg xmlns="http://www.w3.org/2000/svg" width="${canvas.width}" height="${canvas.height}" viewBox="0 0 ${canvas.width} ${canvas.height}">`;
   if (!transparentBg) svg += `<rect width="100%" height="100%" fill="${bgColor}"/>`;
@@ -437,16 +431,7 @@ function canvasToSvg(canvas, opts) {
 function canvasToTxt(canvas, opts) {
   const { offset, ramp } = opts;
   const { cols, cellW, cellH, rows } = scriptMetrics(canvas.width, canvas.height, opts.depth);
-
-  const tmpCanvas = document.createElement("canvas");
-  tmpCanvas.width = canvas.width;
-  tmpCanvas.height = canvas.height;
-  const tmpCtx = tmpCanvas.getContext("2d", { willReadFrequently: true });
-  tmpCtx.drawImage(canvas, 0, 0);
-  if (!opts.preApplied) applyAdjustments(tmpCtx, canvas.width, canvas.height, opts.adj);
-  if (opts.autoLevels) autoLevels(tmpCanvas);
-  const imgData = tmpCtx.getImageData(0, 0, canvas.width, canvas.height);
-  const data = imgData.data;
+  const data = rasterPixels(canvas, opts).data;
 
   let txt = "";
   const rampLen = ramp.chars.length;
@@ -624,15 +609,7 @@ const DITHER_KERNELS = {
 
 function renderDither(sourceCanvas, destCtx, destW, destH, opts) {
   const { ditherKernel, colorDepth, usePalette, transparentBg, bgColor, colorMode, palette } = opts;
-  const tmpCanvas = gcScratch("stage", destW, destH);
-  tmpCanvas.width = destW;
-  tmpCanvas.height = destH;
-  const tmpCtx = tmpCanvas.getContext("2d", { willReadFrequently: true });
-  tmpCtx.setTransform(1, 0, 0, 1, 0, 0);
-  tmpCtx.globalAlpha = 1;
-  tmpCtx.globalCompositeOperation = "source-over";
-  tmpCtx.filter = "none";
-  tmpCtx.clearRect(0, 0, destW, destH);
+  const { ctx: tmpCtx } = gcScratchContext("stage", destW, destH);
   tmpCtx.drawImage(sourceCanvas, 0, 0, destW, destH);
   if (!opts.preApplied) applyAdjustments(tmpCtx, destW, destH, opts.adj);
   const imgData = tmpCtx.getImageData(0, 0, destW, destH);

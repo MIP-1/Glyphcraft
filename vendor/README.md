@@ -24,4 +24,7 @@ file URL is blocked on `file://` (origin "null"). All other bytes are unchanged.
 
 Both are loaded on demand only when a video export starts, through a classic
 `<script>` tag, which works from `file://`, the static site and `dist`.
-`npm run build` copies this directory to `dist/vendor/` byte for byte.
+`npm run build` copies this directory to `dist/vendor/` byte for byte, except
+the upstream `.mjs` originals: they stay in the repository for provenance and
+checksums, and the published `dist/` carries only the classic `.js` files that
+the app loads.

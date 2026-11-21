@@ -1,0 +1,490 @@
+{
+  "browser": "chromium",
+  "cases": {
+    "720p-none": {
+      "render": [
+        147.7,
+        79.5,
+        41.1,
+        29.8,
+        30.8
+      ],
+      "stage": {
+        "applyAdjustments": {
+          "n": 1,
+          "ms": 0
+        },
+        "applyEffects": {
+          "n": 1,
+          "ms": 0.08
+        },
+        "prepareBase": {
+          "n": 1,
+          "ms": 2.78
+        },
+        "renderScript": {
+          "n": 1,
+          "ms": 62.42
+        },
+        "renderToContext": {
+          "n": 1,
+          "ms": 62.44
+        },
+        "updateCompareUI": {
+          "n": 2,
+          "ms": 0
+        },
+        "applyTransform": {
+          "n": 1,
+          "ms": 0.06
+        },
+        "applyZoomUI": {
+          "n": 1,
+          "ms": 0.12
+        },
+        "updateStatus": {
+          "n": 1,
+          "ms": 0.04
+        }
+      },
+      "canvasOps": {
+        "getImageData": {
+          "n": 1,
+          "ms": 10.44
+        },
+        "putImageData": {
+          "n": 0,
+          "ms": 0
+        },
+        "drawImage": {
+          "n": 1,
+          "ms": 2.56
+        },
+        "fillText": {
+          "n": 2240,
+          "ms": 8.62
+        }
+      },
+      "renderAvg": 65.78,
+      "source_draw_ms": 2.2,
+      "effects": [],
+      "size": "720p"
+    },
+    "720p-light2": {
+      "render": [
+        210.1,
+        85.9,
+        107.2,
+        48.9,
+        49.4
+      ],
+      "stage": {
+        "applyAdjustments": {
+          "n": 1,
+          "ms": 0.04
+        },
+        "applyEffects": {
+          "n": 1,
+          "ms": 52.18
+        },
+        "prepareBase": {
+          "n": 1,
+          "ms": 72.38
+        },
+        "renderScript": {
+          "n": 1,
+          "ms": 27.5
+        },
+        "renderToContext": {
+          "n": 1,
+          "ms": 27.52
+        },
+        "updateCompareUI": {
+          "n": 2,
+          "ms": 0
+        },
+        "applyTransform": {
+          "n": 1,
+          "ms": 0.02
+        },
+        "applyZoomUI": {
+          "n": 1,
+          "ms": 0.1
+        },
+        "updateStatus": {
+          "n": 1,
+          "ms": 0.04
+        }
+      },
+      "canvasOps": {
+        "getImageData": {
+          "n": 1,
+          "ms": 9.76
+        },
+        "putImageData": {
+          "n": 1,
+          "ms": 1.52
+        },
+        "drawImage": {
+          "n": 1,
+          "ms": 2.68
+        },
+        "fillText": {
+          "n": 2240,
+          "ms": 8.32
+        }
+      },
+      "renderAvg": 100.3,
+      "source_draw_ms": 2.6,
+      "effects": [
+        "posterize",
+        "duotone"
+      ],
+      "size": "720p"
+    },
+    "720p-heavy7": {
+      "render": [
+        942.2,
+        885.6,
+        1026.1,
+        880.4,
+        873.6
+      ],
+      "stage": {
+        "applyAdjustments": {
+          "n": 1,
+          "ms": 0.02
+        },
+        "fx:edges": {
+          "n": 1,
+          "ms": 35.48
+        },
+        "fx:sketch": {
+          "n": 1,
+          "ms": 46.62
+        },
+        "fx:oil": {
+          "n": 1,
+          "ms": 659.72
+        },
+        "fx:emboss": {
+          "n": 1,
+          "ms": 45.88
+        },
+        "fx:blur": {
+          "n": 1,
+          "ms": 31.98
+        },
+        "fx:sharpen": {
+          "n": 1,
+          "ms": 50.4
+        },
+        "applyEffects": {
+          "n": 1,
+          "ms": 889.58
+        },
+        "prepareBase": {
+          "n": 1,
+          "ms": 893.28
+        },
+        "renderScript": {
+          "n": 1,
+          "ms": 27.9
+        },
+        "renderToContext": {
+          "n": 1,
+          "ms": 27.98
+        },
+        "updateCompareUI": {
+          "n": 2,
+          "ms": 0.02
+        },
+        "applyTransform": {
+          "n": 1,
+          "ms": 0.02
+        },
+        "applyZoomUI": {
+          "n": 1,
+          "ms": 0.06
+        },
+        "updateStatus": {
+          "n": 1,
+          "ms": 0.04
+        }
+      },
+      "canvasOps": {
+        "getImageData": {
+          "n": 8,
+          "ms": 42.74
+        },
+        "putImageData": {
+          "n": 7,
+          "ms": 9.1
+        },
+        "drawImage": {
+          "n": 12,
+          "ms": 24.82
+        },
+        "fillText": {
+          "n": 2240,
+          "ms": 4.72
+        }
+      },
+      "renderAvg": 921.58,
+      "source_draw_ms": 0.9,
+      "effects": [
+        "posterize",
+        "edges",
+        "sketch",
+        "emboss",
+        "blur",
+        "sharpen",
+        "oil"
+      ],
+      "size": "720p"
+    },
+    "1080p-none": {
+      "render": [
+        76,
+        66.6,
+        53.6,
+        68,
+        51.3
+      ],
+      "stage": {
+        "applyAdjustments": {
+          "n": 1,
+          "ms": 0
+        },
+        "applyEffects": {
+          "n": 1,
+          "ms": 0.02
+        },
+        "prepareBase": {
+          "n": 1,
+          "ms": 9.26
+        },
+        "renderScript": {
+          "n": 1,
+          "ms": 53.48
+        },
+        "renderToContext": {
+          "n": 1,
+          "ms": 53.52
+        },
+        "updateCompareUI": {
+          "n": 2,
+          "ms": 0
+        },
+        "applyTransform": {
+          "n": 1,
+          "ms": 0.04
+        },
+        "applyZoomUI": {
+          "n": 1,
+          "ms": 0.06
+        },
+        "updateStatus": {
+          "n": 1,
+          "ms": 0.02
+        }
+      },
+      "canvasOps": {
+        "getImageData": {
+          "n": 1,
+          "ms": 8.12
+        },
+        "putImageData": {
+          "n": 0,
+          "ms": 0
+        },
+        "drawImage": {
+          "n": 1,
+          "ms": 9.18
+        },
+        "fillText": {
+          "n": 2240,
+          "ms": 7.32
+        }
+      },
+      "renderAvg": 63.1,
+      "source_draw_ms": 6.8,
+      "effects": [],
+      "size": "1080p"
+    },
+    "1080p-light2": {
+      "render": [
+        159.7,
+        62.1,
+        67.9,
+        62.6,
+        61
+      ],
+      "stage": {
+        "applyAdjustments": {
+          "n": 1,
+          "ms": 0
+        },
+        "applyEffects": {
+          "n": 1,
+          "ms": 37.94
+        },
+        "prepareBase": {
+          "n": 1,
+          "ms": 65.1
+        },
+        "renderScript": {
+          "n": 1,
+          "ms": 17.36
+        },
+        "renderToContext": {
+          "n": 1,
+          "ms": 17.36
+        },
+        "updateCompareUI": {
+          "n": 2,
+          "ms": 0
+        },
+        "applyTransform": {
+          "n": 1,
+          "ms": 0
+        },
+        "applyZoomUI": {
+          "n": 1,
+          "ms": 0.06
+        },
+        "updateStatus": {
+          "n": 1,
+          "ms": 0
+        }
+      },
+      "canvasOps": {
+        "getImageData": {
+          "n": 1,
+          "ms": 10.66
+        },
+        "putImageData": {
+          "n": 1,
+          "ms": 1.78
+        },
+        "drawImage": {
+          "n": 1,
+          "ms": 13.46
+        },
+        "fillText": {
+          "n": 2240,
+          "ms": 5.24
+        }
+      },
+      "renderAvg": 82.66,
+      "source_draw_ms": 5.7,
+      "effects": [
+        "posterize",
+        "duotone"
+      ],
+      "size": "1080p"
+    },
+    "1080p-heavy7": {
+      "render": [
+        1363.3,
+        1321.9,
+        1333.6,
+        1433.3,
+        1383.3
+      ],
+      "stage": {
+        "applyAdjustments": {
+          "n": 1,
+          "ms": 0
+        },
+        "fx:edges": {
+          "n": 1,
+          "ms": 44.86
+        },
+        "fx:sketch": {
+          "n": 1,
+          "ms": 71.94
+        },
+        "fx:oil": {
+          "n": 1,
+          "ms": 999.76
+        },
+        "fx:emboss": {
+          "n": 1,
+          "ms": 71.52
+        },
+        "fx:blur": {
+          "n": 1,
+          "ms": 45.72
+        },
+        "fx:sharpen": {
+          "n": 1,
+          "ms": 71.68
+        },
+        "applyEffects": {
+          "n": 1,
+          "ms": 1324.24
+        },
+        "prepareBase": {
+          "n": 1,
+          "ms": 1331.42
+        },
+        "renderScript": {
+          "n": 1,
+          "ms": 35.42
+        },
+        "renderToContext": {
+          "n": 1,
+          "ms": 35.42
+        },
+        "updateCompareUI": {
+          "n": 2,
+          "ms": 0.02
+        },
+        "applyTransform": {
+          "n": 1,
+          "ms": 0.02
+        },
+        "applyZoomUI": {
+          "n": 1,
+          "ms": 0.08
+        },
+        "updateStatus": {
+          "n": 1,
+          "ms": 0.02
+        }
+      },
+      "canvasOps": {
+        "getImageData": {
+          "n": 8,
+          "ms": 49.82
+        },
+        "putImageData": {
+          "n": 7,
+          "ms": 14.22
+        },
+        "drawImage": {
+          "n": 12,
+          "ms": 37.98
+        },
+        "fillText": {
+          "n": 2240,
+          "ms": 4.96
+        }
+      },
+      "renderAvg": 1367.08,
+      "source_draw_ms": 6.8,
+      "effects": [
+        "posterize",
+        "edges",
+        "sketch",
+        "emboss",
+        "blur",
+        "sharpen",
+        "oil"
+      ],
+      "size": "1080p"
+    }
+  },
+  "errors": []
+}

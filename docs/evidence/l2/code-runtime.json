@@ -1,0 +1,520 @@
+{
+  "files": [
+    {
+      "file": "app.js",
+      "lines": 3821,
+      "bytes": 143787,
+      "gzip": 36048,
+      "brotli": 29602,
+      "minified": 131440
+    },
+    {
+      "file": "engine.js",
+      "lines": 830,
+      "bytes": 36709,
+      "gzip": 8464,
+      "brotli": 7468,
+      "minified": 33598
+    },
+    {
+      "file": "effects.js",
+      "lines": 888,
+      "bytes": 33083,
+      "gzip": 8584,
+      "brotli": 7647,
+      "minified": 30000
+    },
+    {
+      "file": "reorder.js",
+      "lines": 289,
+      "bytes": 9972,
+      "gzip": 2515,
+      "brotli": 2182,
+      "minified": 8376
+    },
+    {
+      "file": "render-worker.js",
+      "lines": 71,
+      "bytes": 2662,
+      "gzip": 1093,
+      "brotli": 930,
+      "minified": 2514
+    },
+    {
+      "file": "style.css",
+      "lines": 1456,
+      "bytes": 47131,
+      "gzip": 9105,
+      "brotli": 7926,
+      "minified": 43141
+    },
+    {
+      "file": "index.html",
+      "lines": 525,
+      "bytes": 33132,
+      "gzip": 5564,
+      "brotli": 4637,
+      "minified": 26353
+    },
+    {
+      "file": "vendor/mp4-muxer.js",
+      "lines": 1883,
+      "bytes": 69375,
+      "gzip": 14597,
+      "brotli": 12564,
+      "minified": 58280
+    },
+    {
+      "file": "vendor/webm-muxer.js",
+      "lines": 1453,
+      "bytes": 65311,
+      "gzip": 11995,
+      "brotli": 10324,
+      "minified": 58244
+    }
+  ],
+  "tools": [
+    {
+      "file": "tools/build.py",
+      "lines": 439,
+      "bytes": 13357
+    },
+    {
+      "file": "tools/codec_probe.py",
+      "lines": 98,
+      "bytes": 3261
+    },
+    {
+      "file": "tools/dist_smoke.py",
+      "lines": 97,
+      "bytes": 3531
+    },
+    {
+      "file": "tools/gate_set.py",
+      "lines": 212,
+      "bytes": 8232
+    },
+    {
+      "file": "tools/l0_breakit.py",
+      "lines": 187,
+      "bytes": 8487
+    },
+    {
+      "file": "tools/l0_measure.py",
+      "lines": 1306,
+      "bytes": 52760
+    },
+    {
+      "file": "tools/l1_parity.py",
+      "lines": 113,
+      "bytes": 4088
+    },
+    {
+      "file": "tools/l2_measure.py",
+      "lines": 334,
+      "bytes": 12207
+    },
+    {
+      "file": "tools/machine_canary.py",
+      "lines": 60,
+      "bytes": 1957
+    },
+    {
+      "file": "tools/v2_decoded_frames.py",
+      "lines": 48,
+      "bytes": 2179
+    },
+    {
+      "file": "tools/v2_export_matrix.py",
+      "lines": 443,
+      "bytes": 17775
+    },
+    {
+      "file": "tools/vendor_muxers.py",
+      "lines": 53,
+      "bytes": 1985
+    }
+  ],
+  "tests": [
+    {
+      "file": "tests/bench/bench.py",
+      "lines": 450,
+      "bytes": 18372
+    },
+    {
+      "file": "tests/bench/bench_lib.py",
+      "lines": 350,
+      "bytes": 13578
+    },
+    {
+      "file": "tests/bench/breakit_p2_3.py",
+      "lines": 618,
+      "bytes": 26859
+    },
+    {
+      "file": "tests/bench/breakit_v2.py",
+      "lines": 264,
+      "bytes": 11517
+    },
+    {
+      "file": "tests/bench/golden_gen.py",
+      "lines": 75,
+      "bytes": 2454
+    },
+    {
+      "file": "tests/bench/overhead_probe.py",
+      "lines": 108,
+      "bytes": 5008
+    },
+    {
+      "file": "tests/bench/parity_engine.py",
+      "lines": 160,
+      "bytes": 8168
+    },
+    {
+      "file": "tests/bench/speed_adjust.py",
+      "lines": 169,
+      "bytes": 7605
+    },
+    {
+      "file": "tests/bench/speed_dither.py",
+      "lines": 169,
+      "bytes": 7500
+    },
+    {
+      "file": "tests/bench/speed_effect.py",
+      "lines": 165,
+      "bytes": 7207
+    },
+    {
+      "file": "tests/bench/speed_page.py",
+      "lines": 189,
+      "bytes": 7839
+    },
+    {
+      "file": "tests/gate/compare_check.py",
+      "lines": 845,
+      "bytes": 37412
+    },
+    {
+      "file": "tests/gate/effects_sweep.py",
+      "lines": 662,
+      "bytes": 29196
+    },
+    {
+      "file": "tests/gate/effects_ui.py",
+      "lines": 231,
+      "bytes": 10494
+    },
+    {
+      "file": "tests/gate/golden_check.py",
+      "lines": 90,
+      "bytes": 3261
+    },
+    {
+      "file": "tests/gate/golden_lib.py",
+      "lines": 69,
+      "bytes": 2538
+    },
+    {
+      "file": "tests/gate/load_check.py",
+      "lines": 549,
+      "bytes": 23366
+    },
+    {
+      "file": "tests/gate/p2_1_breakit.py",
+      "lines": 251,
+      "bytes": 9592
+    },
+    {
+      "file": "tests/gate/p2_2_breakit.py",
+      "lines": 305,
+      "bytes": 11221
+    },
+    {
+      "file": "tests/gate/p2_2_check.py",
+      "lines": 350,
+      "bytes": 13214
+    },
+    {
+      "file": "tests/gate/perf_check.py",
+      "lines": 475,
+      "bytes": 21652
+    },
+    {
+      "file": "tests/gate/run_gate.py",
+      "lines": 2893,
+      "bytes": 139661
+    },
+    {
+      "file": "tests/gate/video_check.py",
+      "lines": 938,
+      "bytes": 47780
+    },
+    {
+      "file": "tests/gate/video_large.py",
+      "lines": 176,
+      "bytes": 7518
+    },
+    {
+      "file": "tests/gate/video_p2_3_check.py",
+      "lines": 307,
+      "bytes": 14173
+    },
+    {
+      "file": "tests/gate/video_real_flow.py",
+      "lines": 1007,
+      "bytes": 49497
+    },
+    {
+      "file": "tests/test_contrast.py",
+      "lines": 272,
+      "bytes": 9715
+    },
+    {
+      "file": "tests/test_suite.py",
+      "lines": 1226,
+      "bytes": 65968
+    }
+  ],
+  "largest_functions": {
+    "app.js": {
+      "count": 170,
+      "largest": [
+        {
+          "name": "setupEventListeners",
+          "lines": 514,
+          "bytes": 23635
+        },
+        {
+          "name": "renderEffectsList",
+          "lines": 216,
+          "bytes": 8517
+        },
+        {
+          "name": "initEls",
+          "lines": 138,
+          "bytes": 5837
+        },
+        {
+          "name": "exportVideo",
+          "lines": 152,
+          "bytes": 5756
+        },
+        {
+          "name": "loadFile",
+          "lines": 123,
+          "bytes": 4605
+        },
+        {
+          "name": "render",
+          "lines": 100,
+          "bytes": 3745
+        },
+        {
+          "name": "exportStillVideo",
+          "lines": 84,
+          "bytes": 3143
+        },
+        {
+          "name": "attachStepper",
+          "lines": 65,
+          "bytes": 2541
+        },
+        {
+          "name": "renderPresetList",
+          "lines": 52,
+          "bytes": 2399
+        },
+        {
+          "name": "syncUIFromState",
+          "lines": 50,
+          "bytes": 2169
+        },
+        {
+          "name": "syncExportControls",
+          "lines": 52,
+          "bytes": 2072
+        },
+        {
+          "name": "renderPaletteBuilder",
+          "lines": 51,
+          "bytes": 1759
+        }
+      ]
+    },
+    "effects.js": {
+      "count": 49,
+      "largest": [
+        {
+          "name": "fxConvolve",
+          "lines": 62,
+          "bytes": 2795
+        },
+        {
+          "name": "applyEffects",
+          "lines": 79,
+          "bytes": 2650
+        },
+        {
+          "name": "fxOil",
+          "lines": 46,
+          "bytes": 1731
+        },
+        {
+          "name": "fxSketch",
+          "lines": 33,
+          "bytes": 1397
+        },
+        {
+          "name": "fxBlur",
+          "lines": 31,
+          "bytes": 1308
+        },
+        {
+          "name": "fxEdges",
+          "lines": 32,
+          "bytes": 1214
+        },
+        {
+          "name": "fxCRT",
+          "lines": 29,
+          "bytes": 1098
+        },
+        {
+          "name": "fxPixelSort",
+          "lines": 28,
+          "bytes": 1085
+        },
+        {
+          "name": "fxMatrix",
+          "lines": 23,
+          "bytes": 1015
+        },
+        {
+          "name": "autoLevelsData",
+          "lines": 22,
+          "bytes": 812
+        },
+        {
+          "name": "fxHalftone",
+          "lines": 24,
+          "bytes": 792
+        },
+        {
+          "name": "fxVHS",
+          "lines": 24,
+          "bytes": 791
+        }
+      ]
+    },
+    "engine.js": {
+      "count": 27,
+      "largest": [
+        {
+          "name": "applyAdjustments",
+          "lines": 75,
+          "bytes": 2897
+        },
+        {
+          "name": "renderScript",
+          "lines": 70,
+          "bytes": 2792
+        },
+        {
+          "name": "renderDither",
+          "lines": 60,
+          "bytes": 2357
+        },
+        {
+          "name": "canvasToSvg",
+          "lines": 46,
+          "bytes": 2274
+        },
+        {
+          "name": "extractPalette",
+          "lines": 44,
+          "bytes": 1727
+        },
+        {
+          "name": "errorDiffusionDither",
+          "lines": 49,
+          "bytes": 1722
+        },
+        {
+          "name": "halftoneDither",
+          "lines": 34,
+          "bytes": 1415
+        },
+        {
+          "name": "canvasToTxt",
+          "lines": 34,
+          "bytes": 1222
+        },
+        {
+          "name": "blueNoiseDither",
+          "lines": 24,
+          "bytes": 910
+        },
+        {
+          "name": "measureGlyphDensities",
+          "lines": 25,
+          "bytes": 866
+        },
+        {
+          "name": "buildRamp",
+          "lines": 17,
+          "bytes": 746
+        },
+        {
+          "name": "orderedDither",
+          "lines": 20,
+          "bytes": 707
+        }
+      ]
+    }
+  },
+  "parse_compile": {
+    "main_thread_compile_ms_by_script": {
+      "app.js": {
+        "ms": 0.34,
+        "events": 1
+      },
+      "effects.js": {
+        "ms": 3.35,
+        "events": 2
+      },
+      "engine.js": {
+        "ms": 3.6,
+        "events": 2
+      },
+      "index.html": {
+        "ms": 2.12,
+        "events": 1
+      },
+      "render-worker.js": {
+        "ms": 0.69,
+        "events": 1
+      },
+      "reorder.js": {
+        "ms": 0.07,
+        "events": 1
+      }
+    },
+    "main_thread_compile_total_ms": 10.17,
+    "background_compile_total_ms": 73.93,
+    "script_duration_s": 0.149,
+    "task_duration_s": 0.999,
+    "errors": []
+  },
+  "transfer_source": {
+    "bytes": 441162,
+    "gzip": 95710,
+    "brotli": 76392
+  },
+  "transfer_dist": {
+    "bytes": 487798,
+    "gzip": 161298,
+    "brotli": 138702
+  }
+}

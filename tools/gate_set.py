@@ -7,18 +7,20 @@ that browser, G23 PASS (16 checks). Starts a run only when the machine is quiet
 when the 1-minute load stays above 8.0 for 3 minutes, so an obviously doomed
 50-minute run does not finish.
 
-Each attempt is written to docs/evidence/l1/run-in-progress.log. A valid attempt
+Set GATE_TASK (l1, l2, l3) to choose the evidence directory; it defaults to l1.
+
+Each attempt is written to docs/evidence/<task>/run-in-progress.log. A valid attempt
 becomes gate-run1.log, gate-run2.log then gate-run3.log (exactly three
 consecutive valid runs); an invalid one is renamed
 attempt-<stamp>-<reason>.log and the streak restarts at 1.
 
 Run it detached so a harness restart cannot kill it:
 
-    systemd-run --user --unit=gc-l1-gate --collect \
+    GATE_TASK=l2 systemd-run --user --unit=gc-l2-gate --collect \
       --working-directory=$HOME/glyphcraft \
       python tools/gate_set.py
 
-Progress is appended to docs/evidence/l1/gate-progress.txt.
+Progress is appended to docs/evidence/<task>/gate-progress.txt.
 """
 from __future__ import annotations
 
@@ -34,7 +36,8 @@ from datetime import datetime
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-OUT = ROOT / "docs" / "evidence" / "l1"
+TASK = os.environ.get("GATE_TASK", "l1")
+OUT = ROOT / "docs" / "evidence" / TASK
 PROGRESS = OUT / "gate-progress.txt"
 CANARY = ROOT / "tools" / "machine_canary.py"
 
@@ -84,7 +87,7 @@ def wait_quiet(deadline: float) -> bool:
 
 
 def run_gate(path: Path) -> tuple[int, str]:
-    env = dict(os.environ, GATE_TASK="l1")
+    env = dict(os.environ, GATE_TASK=TASK)
     loads = OUT / "gate-load.txt"
     with path.open("w") as fh, loads.open("w") as lh:
         proc = subprocess.Popen(["npm", "run", "gate"], cwd=ROOT, env=env,
@@ -141,7 +144,7 @@ def manifest() -> str:
 def shots(tag: str) -> tuple[int, str]:
     """Hash the screenshot matrix so three runs can be diffed after the fact.
 
-    The gate rewrites docs/evidence/l1/*.png on every run, so the only way to
+    The gate rewrites docs/evidence/<task>/*.png on every run, so the only way to
     prove two runs are identical outside the live canvas is to snapshot the
     hashes while the files are still that run's. Returns (files, digest).
     """

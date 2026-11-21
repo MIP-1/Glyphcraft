@@ -1,5 +1,5 @@
 from playwright.sync_api import sync_playwright
-import os, sys, json, base64, subprocess, struct, time
+import os, sys, json, base64, re, subprocess, struct, time
 
 ROOT = "/home/mustafa/glyphcraft"
 URL = f"file://{ROOT}/index.html"
@@ -157,6 +157,42 @@ with sync_playwright() as p:
     record("panel visible after load", page.is_visible("#panel .panel-content"))
     record("drop zone hidden after load", not page.is_visible("#drop-zone"))
     record("22 effects listed", page.locator(".effect-item").count() == 22, str(page.locator(".effect-item").count()))
+    idle_image = page.evaluate("""async () => {
+      await new Promise(r => setTimeout(r, 1200));
+      const orig = window.render;
+      let n = 0;
+      window.render = function (...a) { n++; return orig.apply(this, a); };
+      await new Promise(r => setTimeout(r, 3000));
+      window.render = orig;
+      return n;
+    }""")
+    record("idle image: no render while nothing changes", idle_image == 0, f"renders={idle_image}")
+    raster_ok = page.evaluate("""() => {
+      const c = document.createElement('canvas');
+      c.width = 37; c.height = 23;
+      const x = c.getContext('2d');
+      for (let y = 0; y < 23; y++) for (let xx = 0; xx < 37; xx++) {
+        x.fillStyle = `rgb(${(xx*7+y*3)%256},${(xx*11+y*5)%256},${(xx*13+y*9)%256})`;
+        x.fillRect(xx, y, 1, 1);
+      }
+      const opts = { preApplied: false, autoLevels: true,
+        adj: { brightness: 9, contrast: 4, saturation: -3, hue: 11, blur: 0,
+               highlights: 6, shadows: -5, sharpen: 20, invert: false, sepia: 8 } };
+      const t = document.createElement('canvas');
+      t.width = c.width; t.height = c.height;
+      const tc = t.getContext('2d', { willReadFrequently: true });
+      tc.drawImage(c, 0, 0);
+      applyAdjustments(tc, c.width, c.height, opts.adj);
+      autoLevels(t);
+      const ref = tc.getImageData(0, 0, c.width, c.height).data;
+      const got = rasterPixels(c, opts).data;
+      if (ref.length !== got.length) return { ok: false, why: 'length' };
+      for (let i = 0; i < ref.length; i++) {
+        if (ref[i] !== got[i]) return { ok: false, why: 'byte ' + i, ref: ref[i], got: got[i] };
+      }
+      return { ok: true, bytes: ref.length };
+    }""")
+    record("raster helper byte-identical to the inline path", raster_ok["ok"], json.dumps(raster_ok))
     with page.expect_file_chooser() as fc:
         open_menu("file")
         page.click('#dropdown-file [data-action="open"]')
@@ -680,6 +716,19 @@ with sync_playwright() as p:
         page.wait_for_timeout(1500)
         vstatus = page.inner_text("#status-bar")
         record("video load", "320×240" in vstatus, vstatus)
+        idle_video = page.evaluate("""async () => {
+          state.video.pause();
+          stopVideoLoop();
+          await new Promise(r => setTimeout(r, 1000));
+          const orig = window.render;
+          let n = 0;
+          window.render = function (...a) { n++; return orig.apply(this, a); };
+          await new Promise(r => setTimeout(r, 3000));
+          window.render = orig;
+          return { renders: n, paused: state.video ? state.video.paused : null };
+        }""")
+        record("idle paused video: no render while paused", idle_video["renders"] == 0 and idle_video["paused"] is True,
+               json.dumps(idle_video))
         page.locator("#canvas-area").screenshot(path=f"{SHOT}/video_loaded.png")
     except Exception as e:
         record("video load", False, str(e)[:120])
@@ -1134,6 +1183,18 @@ with sync_playwright() as p:
     mctx.close()
 
     browser.close()
+
+# Static guard: every class selector in style.css must be referenced by a
+# source file. This is the check that would have caught .btn-icon,
+# .confirm-inline and .canvas-area.drag-over before L2 removed them.
+css_text = re.sub(r"/\*.*?\*/", "", open(f"{ROOT}/style.css").read(), flags=re.S)
+code_text = "\n".join(open(f"{ROOT}/{n}").read() for n in
+                       ("index.html", "app.js", "engine.js", "effects.js",
+                        "reorder.js", "render-worker.js"))
+css_classes = set(re.findall(r"(?<![\w.#-])\.([A-Za-z_][\w-]*)", css_text))
+dead_classes = sorted(c for c in css_classes
+                      if not re.search(r"(?<![\w-])" + re.escape(c) + r"(?![\w-])", code_text))
+record("no dead CSS class selectors", not dead_classes, ", ".join(dead_classes) or f"{len(css_classes)} selectors all used")
 
 # Automated contrast audit, both themes at 1280 and 360.
 contrast = subprocess.run([sys.executable, f"{ROOT}/tests/test_contrast.py"], capture_output=True, text=True)
