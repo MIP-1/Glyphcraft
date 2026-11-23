@@ -87,7 +87,7 @@ def wait_quiet(deadline: float) -> bool:
 
 
 def run_gate(path: Path) -> tuple[int, str]:
-    env = dict(os.environ, GATE_TASK=TASK)
+    env = dict(os.environ, GATE_TASK=TASK, PYTHONUNBUFFERED="1")
     loads = OUT / "gate-load.txt"
     with path.open("w") as fh, loads.open("w") as lh:
         proc = subprocess.Popen(["npm", "run", "gate"], cwd=ROOT, env=env,

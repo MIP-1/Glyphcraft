@@ -1,0 +1,686 @@
+{
+  "rows": [
+    {
+      "case": "smooth",
+      "name": "chromium zero-effect control runs",
+      "detail": "p50=33.9ms fps=16.8 interval p50=56.9ms advance=5.0s",
+      "ok": true
+    },
+    {
+      "case": "smooth",
+      "name": "chromium light stack keeps playback fluid",
+      "detail": "p50=52.1ms(control 33.9 delta 18.2 budget 20.0) p95=66.6ms fps=14.2(control 16.8 ratio 0.8 budget 0.6) interval p50=66.7ms(control 56.9 extra 9.8 budget 50.0) longest_task=80ms pairs=[(10.8, 0.973, 2.7), (25.0, 0.702, 32.2), (18.2, 0.845, 9.8)]",
+      "ok": true
+    },
+    {
+      "case": "smooth",
+      "name": "chromium light stack keeps input responsive",
+      "detail": "pause p90=53.3ms(control 49.1 delta 4.2 budget 150.0) max=68.0ms(control 94.4 delta -26.4 budget 300.0) mean=16.4/25.0 median=6.6/10.8 samples=[4.8, 59.3, 50.1, 9.2, 4.5, 5.7, 53.3, 6.5, 7.2, 4.9, 4.4, 7.7, 4.5, 7.2, 8.4, 68.0, 4.7, 6.7, 6.1, 4.3] control_samples=[94.4, 47.1, 7.9, 49.2, 38.6, 6.2, 9.1, 8.4, 4.7, 43.7, 12.4, 49.1, 42.5, 6.4, 10.6, 11.0, 4.3, 41.0, 7.2, 6.9]",
+      "ok": true
+    },
+    {
+      "case": "smooth",
+      "name": "chromium playback has no page errors",
+      "detail": "[]",
+      "ok": true
+    },
+    {
+      "case": "smooth",
+      "name": "firefox zero-effect control runs",
+      "detail": "p50=69ms fps=14.2 interval p50=69ms advance=5.1s",
+      "ok": true
+    },
+    {
+      "case": "smooth",
+      "name": "firefox light stack keeps playback fluid",
+      "detail": "p50=84ms(control 69 delta 15 budget 30.0) p95=101ms fps=11.8(control 14.2 ratio 0.8 budget 0.6) interval p50=85ms(control 69 extra 16 budget 50.0) longest_task=0ms pairs=[(7, 0.91, 9), (18, 0.795, 16), (15, 0.831, 16)]",
+      "ok": true
+    },
+    {
+      "case": "smooth",
+      "name": "firefox light stack keeps input responsive",
+      "detail": "pause p90=357.2ms(control 235.1 delta 122.1 budget 150.0) max=445.3ms(control 321.9 delta 123.4 budget 300.0) mean=273.8/193.0 median=287.1/194.4 samples=[212.7, 294.5, 228.9, 333.5, 367.7, 284.8, 181.7, 106.5, 357.2, 289.4, 348.1, 208.0, 445.3, 309.7, 301.8, 254.1, 313.9, 266.9, 202.3, 169.7] control_samples=[228.9, 214.1, 213.7, 217.2, 140.6, 161.7, 93.2, 244.0, 177.1, 188.7, 146.5, 224.5, 235.1, 209.7, 145.8, 169.1, 200.1, 174.0, 321.9, 153.9]",
+      "ok": true
+    },
+    {
+      "case": "smooth",
+      "name": "firefox playback has no page errors",
+      "detail": "[]",
+      "ok": true
+    },
+    {
+      "case": "sharp",
+      "name": "DPR 1 zoom 0.79 covers display pixels",
+      "detail": "backing=[1600, 900] css=[1053.3, 592.5] need=[1053.3, 592.5] source=[1920, 1080] caps=1600px/2.56MP needCap=1920px",
+      "ok": true
+    },
+    {
+      "case": "sharp",
+      "name": "DPR 1 zoom 1 covers display pixels",
+      "detail": "backing=[1600, 900] css=[1333.3, 750] need=[1333.3, 750] source=[1920, 1080] caps=1600px/2.56MP needCap=1920px",
+      "ok": true
+    },
+    {
+      "case": "sharp",
+      "name": "DPR 1 zoom 1.12 covers display pixels",
+      "detail": "backing=[1600, 900] css=[1493.3, 840] need=[1493.3, 840] source=[1920, 1080] caps=1600px/2.56MP needCap=1920px",
+      "ok": true
+    },
+    {
+      "case": "sharp",
+      "name": "DPR 1 zoom 2 covers display pixels",
+      "detail": "backing=[1920, 1080] css=[2666.7, 1500] need=[1920, 1080] source=[1920, 1080] caps=1600px/2.56MP needCap=1920px",
+      "ok": true
+    },
+    {
+      "case": "sharp",
+      "name": "DPR 2 zoom 0.79 covers display pixels",
+      "detail": "backing=[1920, 1080] css=[1053.3, 592.5] need=[1920, 1080] source=[1920, 1080] caps=1600px/2.56MP needCap=1920px",
+      "ok": true
+    },
+    {
+      "case": "sharp",
+      "name": "DPR 2 zoom 1 covers display pixels",
+      "detail": "backing=[1920, 1080] css=[1333.3, 750] need=[1920, 1080] source=[1920, 1080] caps=1600px/2.56MP needCap=1920px",
+      "ok": true
+    },
+    {
+      "case": "sharp",
+      "name": "DPR 2 zoom 1.12 covers display pixels",
+      "detail": "backing=[1920, 1080] css=[1493.3, 840] need=[1920, 1080] source=[1920, 1080] caps=1600px/2.56MP needCap=1920px",
+      "ok": true
+    },
+    {
+      "case": "sharp",
+      "name": "DPR 2 zoom 2 covers display pixels",
+      "detail": "backing=[1920, 1080] css=[2666.7, 1500] need=[1920, 1080] source=[1920, 1080] caps=1600px/2.56MP needCap=1920px",
+      "ok": true
+    }
+  ],
+  "problems": [],
+  "budgets": {
+    "delta_p50": {
+      "chromium": 20.0,
+      "firefox": 30.0
+    },
+    "fps_ratio": 0.6,
+    "interval_extra_ms": 50.0,
+    "pause_p90_extra_ms": 150.0,
+    "pause_max_extra_ms": 300.0,
+    "min_renders_5s": 15
+  },
+  "windows": [
+    {
+      "browser": "chromium",
+      "label": "control",
+      "renders": 74,
+      "longtasks": [
+        91,
+        150,
+        141,
+        54,
+        141,
+        66,
+        66,
+        50,
+        52,
+        51,
+        64,
+        53,
+        75,
+        58,
+        52,
+        118,
+        57,
+        50,
+        70
+      ],
+      "rvfc": 74,
+      "videoTime": 6.239,
+      "backing": [
+        1280,
+        720
+      ],
+      "paused": false,
+      "full": {
+        "w": 1280,
+        "h": 720
+      },
+      "preview": {
+        "w": 1280,
+        "h": 720,
+        "scale": 1
+      },
+      "wall": 5.0,
+      "fps": 14.8,
+      "p50": 34.3,
+      "p95": 83.4,
+      "interval_p50": 63.9,
+      "interval_p95": 118.9,
+      "late_share": 0.712,
+      "longest_task": 150,
+      "longtask_ms": 1459,
+      "advance": 5.01
+    },
+    {
+      "browser": "chromium",
+      "label": "light",
+      "renders": 72,
+      "longtasks": [
+        57,
+        50,
+        50,
+        50,
+        54,
+        52,
+        50,
+        62,
+        50,
+        51,
+        50,
+        68,
+        76,
+        50,
+        53,
+        53,
+        50,
+        62,
+        51,
+        51,
+        53,
+        54,
+        54,
+        52,
+        59,
+        57,
+        54
+      ],
+      "rvfc": 72,
+      "videoTime": 6.221,
+      "backing": [
+        1280,
+        720
+      ],
+      "paused": false,
+      "full": {
+        "w": 1280,
+        "h": 720
+      },
+      "preview": {
+        "w": 1280,
+        "h": 720,
+        "scale": 1
+      },
+      "wall": 5.0,
+      "fps": 14.4,
+      "p50": 45.1,
+      "p95": 55.7,
+      "interval_p50": 66.6,
+      "interval_p95": 83.9,
+      "late_share": 0.958,
+      "longest_task": 76,
+      "longtask_ms": 1473,
+      "advance": 5.0
+    },
+    {
+      "browser": "chromium",
+      "label": "control",
+      "renders": 84,
+      "longtasks": [
+        86,
+        51,
+        51
+      ],
+      "rvfc": 84,
+      "videoTime": 6.257,
+      "backing": [
+        1280,
+        720
+      ],
+      "paused": false,
+      "full": {
+        "w": 1280,
+        "h": 720
+      },
+      "preview": {
+        "w": 1280,
+        "h": 720,
+        "scale": 1
+      },
+      "wall": 5.0,
+      "fps": 16.8,
+      "p50": 33.3,
+      "p95": 42.9,
+      "interval_p50": 51.1,
+      "interval_p95": 83.3,
+      "late_share": 0.711,
+      "longest_task": 86,
+      "longtask_ms": 188,
+      "advance": 5.01
+    },
+    {
+      "browser": "chromium",
+      "label": "light",
+      "renders": 59,
+      "longtasks": [
+        101,
+        63,
+        65,
+        60,
+        61,
+        59,
+        54,
+        53,
+        51,
+        58,
+        57,
+        92,
+        124,
+        94,
+        93,
+        88,
+        86,
+        78,
+        70,
+        50,
+        57,
+        60,
+        56,
+        60,
+        65,
+        65,
+        63,
+        65,
+        65,
+        64,
+        70,
+        62,
+        52,
+        57,
+        82,
+        60,
+        64,
+        59,
+        79,
+        63,
+        64,
+        62,
+        56,
+        57,
+        64,
+        71,
+        87,
+        90,
+        118,
+        97,
+        97,
+        70,
+        60,
+        57,
+        85,
+        87,
+        71,
+        52,
+        57
+      ],
+      "rvfc": 59,
+      "videoTime": 6.297,
+      "backing": [
+        1280,
+        720
+      ],
+      "paused": false,
+      "full": {
+        "w": 1280,
+        "h": 720
+      },
+      "preview": {
+        "w": 1280,
+        "h": 720,
+        "scale": 1
+      },
+      "wall": 5.0,
+      "fps": 11.8,
+      "p50": 58.3,
+      "p95": 87,
+      "interval_p50": 83.3,
+      "interval_p95": 114.9,
+      "late_share": 1.0,
+      "longest_task": 124,
+      "longtask_ms": 4127,
+      "advance": 5.01
+    },
+    {
+      "browser": "chromium",
+      "label": "control",
+      "renders": 84,
+      "longtasks": [
+        52,
+        54,
+        60,
+        51,
+        51,
+        64,
+        51,
+        84,
+        60,
+        56,
+        68,
+        59,
+        60,
+        51,
+        51,
+        52
+      ],
+      "rvfc": 84,
+      "videoTime": 6.271,
+      "backing": [
+        1280,
+        720
+      ],
+      "paused": false,
+      "full": {
+        "w": 1280,
+        "h": 720
+      },
+      "preview": {
+        "w": 1280,
+        "h": 720,
+        "scale": 1
+      },
+      "wall": 5.0,
+      "fps": 16.8,
+      "p50": 33.9,
+      "p95": 50.2,
+      "interval_p50": 56.9,
+      "interval_p95": 83.5,
+      "late_share": 0.639,
+      "longest_task": 84,
+      "longtask_ms": 924,
+      "advance": 5.03
+    },
+    {
+      "browser": "chromium",
+      "label": "light",
+      "renders": 71,
+      "longtasks": [
+        53,
+        61,
+        61,
+        56,
+        53,
+        52,
+        50,
+        51,
+        50,
+        52,
+        75,
+        80,
+        68,
+        56,
+        66,
+        75,
+        68,
+        68,
+        65,
+        68,
+        73,
+        62,
+        68,
+        65,
+        60,
+        63,
+        60,
+        61,
+        65,
+        65,
+        60,
+        56,
+        52,
+        59,
+        53,
+        58,
+        63,
+        52,
+        67,
+        60,
+        57,
+        63,
+        68,
+        78,
+        59,
+        68,
+        68,
+        65,
+        59,
+        69,
+        54,
+        50,
+        50,
+        52,
+        52,
+        63,
+        52,
+        56
+      ],
+      "rvfc": 71,
+      "videoTime": 6.338,
+      "backing": [
+        1280,
+        720
+      ],
+      "paused": false,
+      "full": {
+        "w": 1280,
+        "h": 720
+      },
+      "preview": {
+        "w": 1280,
+        "h": 720,
+        "scale": 1
+      },
+      "wall": 5.0,
+      "fps": 14.2,
+      "p50": 52.1,
+      "p95": 66.6,
+      "interval_p50": 66.7,
+      "interval_p95": 100.6,
+      "late_share": 0.986,
+      "longest_task": 80,
+      "longtask_ms": 3533,
+      "advance": 5.03
+    },
+    {
+      "browser": "firefox",
+      "label": "control",
+      "renders": 67,
+      "longtasks": [],
+      "rvfc": 67,
+      "videoTime": 6.3,
+      "backing": [
+        1280,
+        720
+      ],
+      "paused": false,
+      "full": {
+        "w": 1280,
+        "h": 720
+      },
+      "preview": {
+        "w": 1280,
+        "h": 720,
+        "scale": 1
+      },
+      "wall": 5.0,
+      "fps": 13.4,
+      "p50": 74,
+      "p95": 84,
+      "interval_p50": 74,
+      "interval_p95": 88,
+      "late_share": 1.0,
+      "longest_task": 0,
+      "longtask_ms": 0,
+      "advance": 5.07
+    },
+    {
+      "browser": "firefox",
+      "label": "light",
+      "renders": 61,
+      "longtasks": [],
+      "rvfc": 61,
+      "videoTime": 6.359,
+      "backing": [
+        1280,
+        720
+      ],
+      "paused": false,
+      "full": {
+        "w": 1280,
+        "h": 720
+      },
+      "preview": {
+        "w": 1280,
+        "h": 720,
+        "scale": 1
+      },
+      "wall": 5.0,
+      "fps": 12.2,
+      "p50": 81,
+      "p95": 94,
+      "interval_p50": 83,
+      "interval_p95": 95,
+      "late_share": 1.0,
+      "longest_task": 0,
+      "longtask_ms": 0,
+      "advance": 5.12
+    },
+    {
+      "browser": "firefox",
+      "label": "control",
+      "renders": 73,
+      "longtasks": [],
+      "rvfc": 73,
+      "videoTime": 6.263,
+      "backing": [
+        1280,
+        720
+      ],
+      "paused": false,
+      "full": {
+        "w": 1280,
+        "h": 720
+      },
+      "preview": {
+        "w": 1280,
+        "h": 720,
+        "scale": 1
+      },
+      "wall": 5.0,
+      "fps": 14.6,
+      "p50": 67,
+      "p95": 83,
+      "interval_p50": 69,
+      "interval_p95": 85,
+      "late_share": 1.0,
+      "longest_task": 0,
+      "longtask_ms": 0,
+      "advance": 5.08
+    },
+    {
+      "browser": "firefox",
+      "label": "light",
+      "renders": 58,
+      "longtasks": [],
+      "rvfc": 58,
+      "videoTime": 6.305,
+      "backing": [
+        1280,
+        720
+      ],
+      "paused": false,
+      "full": {
+        "w": 1280,
+        "h": 720
+      },
+      "preview": {
+        "w": 1280,
+        "h": 720,
+        "scale": 1
+      },
+      "wall": 5.0,
+      "fps": 11.6,
+      "p50": 85,
+      "p95": 106,
+      "interval_p50": 85,
+      "interval_p95": 108,
+      "late_share": 1.0,
+      "longest_task": 0,
+      "longtask_ms": 0,
+      "advance": 5.11
+    },
+    {
+      "browser": "firefox",
+      "label": "control",
+      "renders": 71,
+      "longtasks": [],
+      "rvfc": 71,
+      "videoTime": 6.267,
+      "backing": [
+        1280,
+        720
+      ],
+      "paused": false,
+      "full": {
+        "w": 1280,
+        "h": 720
+      },
+      "preview": {
+        "w": 1280,
+        "h": 720,
+        "scale": 1
+      },
+      "wall": 5.0,
+      "fps": 14.2,
+      "p50": 69,
+      "p95": 85,
+      "interval_p50": 69,
+      "interval_p95": 88,
+      "late_share": 1.0,
+      "longest_task": 0,
+      "longtask_ms": 0,
+      "advance": 5.08
+    },
+    {
+      "browser": "firefox",
+      "label": "light",
+      "renders": 59,
+      "longtasks": [],
+      "rvfc": 59,
+      "videoTime": 6.391,
+      "backing": [
+        1280,
+        720
+      ],
+      "paused": false,
+      "full": {
+        "w": 1280,
+        "h": 720
+      },
+      "preview": {
+        "w": 1280,
+        "h": 720,
+        "scale": 1
+      },
+      "wall": 5.0,
+      "fps": 11.8,
+      "p50": 84,
+      "p95": 101,
+      "interval_p50": 85,
+      "interval_p95": 101,
+      "late_share": 1.0,
+      "longest_task": 0,
+      "longtask_ms": 0,
+      "advance": 5.13
+    }
+  ]
+}
