@@ -4,7 +4,11 @@
 A blank page, no application code. Measured floor on this box: Firefox stalls
 once for ~150 ms within seconds of launch at ~13 % I/O pressure, Chromium never
 stalls, and Firefox is clean after its first 3 s. The canary therefore warms up
-8 s and then requires 60 s with no frame gap over 40 ms in either browser.
+8 s and then watches 60 s. A single stalled frame is normal scheduler noise on
+this box (measured: one 48-55 ms frame with a 1.5 load), so the gate is at most
+two frames over 40 ms and no frame over 100 ms, per browser. A busy machine
+shows repeated stalls (13 frames over 40 ms was measured under load 4.0) and
+still fails.
 
 Exit 0 if the machine is usable, 1 if a run should be postponed.
 
@@ -51,7 +55,7 @@ def main() -> int:
             load = Path("/proc/loadavg").read_text().split()[:3]
             print(f"canary {name}: frames={data['frames']} worst={data['worst']}ms "
                   f"over{LIMIT}={data['over']} load={' '.join(load)}", flush=True)
-            if data["worst"] > LIMIT:
+            if data["over"] > 2 or data["worst"] > 100:
                 bad.append(name)
     return 1 if bad else 0
 

@@ -3903,7 +3903,7 @@ Firefox 14 ms; fps ratio 0.90 / 0.83; pause p90 delta 14.8 / −12.9 ms;
 sharpness 8/8 cells. Two green runs from earlier the same day were standalone
 (`set5-run1-pass.log` and the 19:21 run) and are kept as history.
 
-### L2 — G5 grows from 170 to 174 checks (2026-11-21)
+### L2 — dead code, allocations, idle, build — STATUS: PASS (2026-11-23)
 
 G5's exact count is part of the gate: `tests/gate/run_gate.py` fails unless
 `tests/test_suite.py` prints exactly the expected number, so removing a check
@@ -3925,3 +3925,21 @@ copies of it, one `rasterPixels()` helper, and `.mjs` excluded from the publish
 build) are pixel-neutral and proved so by `golden_check.py` **200/200 exact
 (0/255)** plus `dist_smoke.py` (source and dist hash 4135467496). The numbers
 and the rejected experiments are in `docs/evidence/l2/report.md`.
+
+Final L2 gate set (`GATE_TASK=l2`, 23 November): three consecutive valid runs,
+`gate-run1..3.log`, 51/46/45 min, load 3.51/3.21/2.34, runtime manifest
+`1678dc048d7e3d80` identical after each. Every run: G1–G21 PASS, G23 16/16,
+G20 200/200 exact, G5 174 checks, G22 red only on the eight known per-browser
+V3/V4 rows (`[seek] video control bar exists`, `[seek] seek bar is a range
+input`, `[seek] jump buttons meet 44px touch target`, `[output] size controls
+are enabled for video`, Chromium and Firefox). Third-run G23: Chromium p50
+delta 12.4 ms, fps ratio 0.8, pause p90 delta 14.4 ms; Firefox p50 delta 14 ms,
+fps ratio 0.8, pause p90 delta 49.8 ms; sharpness 8/8 cells.
+
+The driver starts only on a quiet machine (load < 3.0 for two minutes and a
+clean frame canary); both thresholds were recalibrated after measuring this box
+(one permanent D-state `i915_flip` thread, swap bursts), and no pass threshold
+moved. Four earlier attempts are kept as `attempt-*.log` and do not count. All
+68 screenshots were opened and described
+(`docs/evidence/l2/screenshot-review.md`); against the final set only the live
+canvas and the status render-time digits differ.

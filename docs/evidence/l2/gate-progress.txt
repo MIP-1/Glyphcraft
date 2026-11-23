@@ -1,1 +1,20 @@
-2026-11-23T12:05:04 driver start; load 9.40; max 20 runs / 24 h
+2026-11-23T13:10:01 driver start; load 2.42; max 20 runs / 24 h
+2026-11-23T13:14:22 quiet + canary clean: canary chromium: frames=3599 worst=50ms over40=1 load=1.79 2.67 3.42 | canary firefox: frames=3599 worst=33.4ms over40=0 load=2.44 2.65 3.36
+2026-11-23T13:14:22 attempt 1 for slot 1; load 2.44
+2026-11-23T14:05:38 VALID rc=1 in 51 min: 1/3 consecutive -> gate-run1.log
+2026-11-23T14:05:38 manifest sha256 1678dc048d7e3d80 files 64
+2026-11-23T14:05:38 screenshots 68 files sha256 6d5105113749deed -> shots-run1.sha256
+2026-11-23T14:05:38 load samples -> gate-run1-load.txt
+2026-11-23T14:10:57 quiet + canary clean: canary chromium: frames=3601 worst=16.8ms over40=0 load=1.79 2.52 3.68 | canary firefox: frames=3598 worst=65.6ms over40=1 load=1.80 2.34 3.53
+2026-11-23T14:10:57 attempt 2 for slot 2; load 1.80
+2026-11-23T14:56:42 VALID rc=1 in 46 min: 2/3 consecutive -> gate-run2.log
+2026-11-23T14:56:42 manifest sha256 1678dc048d7e3d80 files 64
+2026-11-23T14:56:42 screenshots 68 files sha256 04346fe53b0eaced -> shots-run2.sha256
+2026-11-23T14:56:42 load samples -> gate-run2-load.txt
+2026-11-23T15:02:02 quiet + canary clean: canary chromium: frames=3599 worst=49.9ms over40=1 load=2.11 3.11 3.72 | canary firefox: frames=3637 worst=33.4ms over40=0 load=1.74 2.79 3.56
+2026-11-23T15:02:02 attempt 3 for slot 3; load 1.74
+2026-11-23T15:47:17 VALID rc=1 in 45 min: 3/3 consecutive -> gate-run3.log
+2026-11-23T15:47:17 manifest sha256 1678dc048d7e3d80 files 64
+2026-11-23T15:47:17 screenshots 68 files sha256 f6ed671badc15794 -> shots-run3.sha256
+2026-11-23T15:47:17 load samples -> gate-run3-load.txt
+2026-11-23T15:47:17 DONE: three consecutive valid runs

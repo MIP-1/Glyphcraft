@@ -10,7 +10,7 @@ CSS and four classic scripts loaded in order (`engine.js` → `effects.js` →
 the browser supports it. Git keeps the readable sources; `npm run build`
 writes an optional minified `dist/` for publishing.
 
-## Status — 2026-11-21
+## Status — 2026-11-23
 
 **Current status:** the owner's video-fix round is **in progress** on `main`.
 V0 (`V0-pass`) reproduced the real video defects and registered G22; V1
@@ -23,18 +23,20 @@ and tagged `P2-3-pass`; P2-4 is still **NOT STARTED** and is not part of this
 pass.
 
 The lag and performance round (`docs/prompts/lag_performance_round.md`) is at
-**L1 PASS**: L0 measured the lag, the soft preview and the memory floor
-(`L0-pass`), and L1's fixes are committed in `6dd7aa1` — one effects buffer
-instead of four reads, a bit-identical fused posterize/duotone pass, and a
-preview backing store that follows the display up to 1920 px. The final set is
-three consecutive full-gate runs on 20 November (`gate-run1..3.log`, 49/48/49
-min, load 1.39–3.20, identical runtime manifest `c61ef811c9472438`): G1–G21
-PASS, G23 16/16 in all three, G22 red only on the known V3/V4 rows and, in one
-run, the known Firefox 4K compare-drag row. G20 is 200/200 exact. The same
-harness as L0 gives the after-columns: Chromium 720p light2 66.1 → 41.6 ms p50
-at 14.5 renders/s against a 14.3/s control, Firefox 1080p light2 162 → 121 ms,
-and the 5-minute heap is flat at 24.5 MB (L0: 35.1 MB) while rendering 31 %
-more frames.
+**L2 PASS**: L0 measured the lag, the soft preview and the memory floor
+(`L0-pass`); L1 (`L1-pass`, `6dd7aa1`) replaced four effect reads with one
+buffer, fused posterize/duotone bit-identically, and made the preview backing
+store follow the display up to 1920 px; L2 (`L2-pass`) removed dead code and
+allocations and cut the published build. The final L2 set is three consecutive
+full-gate runs on 23 November (`gate-run1..3.log`, 51/46/45 min, load
+3.51/3.21/2.34, identical runtime manifest `1678dc048d7e3d80`): G1–G21 PASS,
+G23 16/16 in all three, G22 red only on the eight known V3/V4 rows, G20
+200/200 exact, G5 174 checks. L2's own measurements: source 442,738 → 441,162
+B (gzip 95,856 → 95,710), published `dist/` 623,028 → 487,798 B in 15 files
+instead of 17 (gzip all 187,391 → 161,298), zero renders when idle (10 s, 60 s,
+paused, background), flat 11.2 MB heap, 720p light stack 70.6 → 44.1 ms and
+1080p 81 → 61.2 ms. Code, measurements and rejected variants:
+`docs/evidence/l2/report.md`.
 
 | Work | State | Evidence |
 | --- | --- | --- |
@@ -59,6 +61,7 @@ more frames.
 | Video fix V2 real MP4/WebM export | PASS | tag `V2-pass`, `docs/evidence/v2/report.md` |
 | Lag/perf L0 measure lag, softness, memory | PASS | tag `L0-pass`, `docs/evidence/l0/report.md` |
 | Lag/perf L1 one buffer + sharp preview | PASS | tag `L1-pass`, `docs/evidence/l1/report.md` |
+| Lag/perf L2 dead code, allocations, idle, build | PASS | tag `L2-pass`, `docs/evidence/l2/report.md` |
 | Video fix V3–V5 | IN PROGRESS | control bar, output sizes, hitches |
 | P2-4 undo / redo / history | NOT STARTED | history exists but is unfinished |
 | P2-5 before/after finish | NOT STARTED | |
@@ -224,7 +227,29 @@ and raw data are in `docs/evidence/p2-3/perf-log.md`.
   36 cells.
 - Full evidence and decisions: `docs/GATE.md` P2-3 and P2-3 video fix V2.
 
-**L1 — done in this step (measurements complete, gate set pending)**
+**L2 — done in this step**
+
+- Dead CSS removed (−584 B) and one `gcScratchContext()` call replaces the two
+  inline stage resets; a `rasterPixels()` helper replaces the repeated
+  context/`ImageData` setup; `.mjs` files no longer ship in `dist/vendor/`
+  (−133,955 B raw, −26,150 B gzip).
+- Measured and kept: published build 623,028 → 487,798 B (15 files, gzip
+  187,391 → 161,298), source gzip 95,856 → 95,710 B; a 720p light stack
+  70.6 → 44.1 ms and 1080p 81 → 61.2 ms; idle is 0 renders in 10 s, in 60 s,
+  when paused and when the tab is hidden; heap is flat at 11.2 MB.
+- Measured and rejected with numbers: app.js splitting (compile 0.12–0.34 ms),
+  vendor minification (−18,062 B for a provenance cost), `ImageData` buffer
+  reuse (no API), gzip on the worker message (44.2 ms versus 0.1 ms transfer
+  for 3.6 MB) and on history (5.9 ms per round trip for 1.4 % of the heap).
+- G5 grew from 170 to 174 checks (idle renders, raster helper, dead CSS) and
+  the gate constant follows; suite 174 checks, 0 failures, G20 200/200 exact,
+  break-it 10/10, `npm run build` JS 225,377 → 205,092 bytes and
+  `dist_smoke` hash-identical.
+- All 68 screenshots opened and described (`docs/evidence/l2/screenshot-review.md`);
+  compared with the final set, the only differences are the live canvas and the
+  status render-time digits.
+
+**L1 — completed (kept for reference)**
 
 - Light-stack 720p frame: `getImageData` 4 → **1** (30.2 → 7.6 ms),
   `putImageData` 3 → **1** (4.0 → 1.2 ms), `renderScript` 37.1 → **14.2 ms**,
@@ -251,9 +276,9 @@ and raw data are in `docs/evidence/p2-3/perf-log.md`.
 
 **Next steps**
 
-1. L2: dead code, allocations, idle and load cost, and the compression
-   experiments, each marked KEEP or REJECTED with numbers; then L3 audit and
-   closeout.
+1. L3: fix and prove the audit findings S1–S6 (SVG escaping, load timeout,
+   export double-start, revoke leak, modal Escape/focus restore, 320 px
+   menubar), then audit closeout with three valid gate runs.
 2. V2 is PASS. After the lag round: V3 video control bar, V4 Output Size
    controls enabled for video, V5 image hitches and closeout.
 3. Owner hand-check: fresh reload in both themes, one real video over 100 MB,
@@ -265,6 +290,12 @@ and raw data are in `docs/evidence/p2-3/perf-log.md`.
 
 **HUMAN-CHECK**
 
+- L2 published build on the owner's host: `dist/` is 15 files because the
+  `.mjs` worker duplicates are gone; the app still starts the worker from
+  `dist/render-worker.mjs` when present, verified by `dist_smoke` in both
+  Chromium and Firefox, but a real host deploy is a HUMAN-CHECK.
+- L2 idle claim on a real browser: the gate measures 0 renders headless; a real
+  desktop with a compositor may still repaint the page shell.
 - L1 playback feel on the owner's real Zen browser and GPU: every G23 number is
   headless software raster; the direction is a measured 4→1 read and 3→1 write
   reduction, the felt result is not measured here.

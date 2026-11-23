@@ -3,7 +3,7 @@
 
 Valid = G1..G21 PASS, G22 failures strictly inside the known V3/V4/V5 set for
 that browser, G23 PASS (16 checks). Starts a run only when the machine is quiet
-(load < 2.2 for 2 minutes) and the blank-page canary is clean, and aborts a run
+(load < 3.0 for 2 minutes) and the blank-page canary is clean, and aborts a run
 when the 1-minute load stays above 8.0 for 3 minutes, so an obviously doomed
 50-minute run does not finish.
 
@@ -51,7 +51,11 @@ FIREFOX_KNOWN = CHROME_KNOWN | {
     "compare drag stays responsive on a 4K image with 6 effects",
 }
 
-QUIET_LOAD = 2.2
+# This box carries one permanent D-state thread (kworker/u17 i915_flip) and
+# short swap bursts, so the 1-minute load floor sits near 2 even when the CPU is
+# 76-78% idle (measured 23 Nov, 13:00). 3.0 still rejects the 7-11 spikes that
+# make a timing run fail, and the frame canary stays the real gate.
+QUIET_LOAD = 3.0
 ABORT_LOAD = 8.0
 ABORT_SAMPLES = 12          # 12 x 15 s = 3 min above ABORT_LOAD
 MAX_RUNS = 20
