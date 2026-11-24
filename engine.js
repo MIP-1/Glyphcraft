@@ -381,13 +381,18 @@ function rasterPixels(canvas, opts) {
   return tmpCtx.getImageData(0, 0, canvas.width, canvas.height);
 }
 
+const GC_XML_ESCAPES = { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&apos;" };
+function xmlEscape(value) {
+  return String(value).replace(/[&<>"']/g, c => GC_XML_ESCAPES[c]);
+}
+
 function canvasToSvg(canvas, opts) {
   const { offset, ramp, transparentBg, bgColor, colorMode, palette, monoColor } = opts;
   const { cols, cellW, cellH, fontPx, rows } = scriptMetrics(canvas.width, canvas.height, opts.depth);
   const data = rasterPixels(canvas, opts).data;
 
   let svg = `<svg xmlns="http://www.w3.org/2000/svg" width="${canvas.width}" height="${canvas.height}" viewBox="0 0 ${canvas.width} ${canvas.height}">`;
-  if (!transparentBg) svg += `<rect width="100%" height="100%" fill="${bgColor}"/>`;
+  if (!transparentBg) svg += `<rect width="100%" height="100%" fill="${xmlEscape(bgColor)}"/>`;
   svg += `<style>text{font-family:"JetBrains Mono",monospace;font-size:${fontPx}px;dominant-baseline:hanging}</style>`;
   const rampLen = ramp.chars.length;
   const threshold = 0.02;
@@ -414,14 +419,14 @@ function canvasToSvg(canvas, opts) {
       if (luma < threshold) continue;
       let idx = Math.floor(luma * (rampLen - 1)) + offset;
       idx = ((idx % rampLen) + rampLen) % rampLen;
-      const ch = ramp.chars[idx].replace(/[&<>"']/g, c => ({'&':'&','<':'<','>':'>','"':'"',"'":'&apos;'}[c]));
+      const ch = xmlEscape(ramp.chars[idx]);
       let fill;
       if (colorMode === "spectrum") fill = `rgb(${r},${g},${b})`;
       else if (colorMode === "palette") fill = palEntries
         ? nearestPaletteEntry(r, g, b, palEntries).c
         : nearestPaletteColor(r, g, b, palette);
       else fill = monoColor || "#e9dfc8";
-      svg += `<text x="${x.toFixed(1)}" y="${y.toFixed(1)}" fill="${fill}">${ch}</text>`;
+      svg += `<text x="${x.toFixed(1)}" y="${y.toFixed(1)}" fill="${xmlEscape(fill)}">${ch}</text>`;
     }
   }
   svg += "</svg>";

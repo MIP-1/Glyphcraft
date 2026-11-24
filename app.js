@@ -1448,6 +1448,12 @@ function setDropZoneState(stateName, detail) {
   }
 }
 
+const SOURCE_LOAD_TIMEOUT_MS = 30000;
+function sourceLoadTimeoutMs() {
+  const override = Number(window.__gcSourceLoadTimeoutMs);
+  return override > 0 ? override : SOURCE_LOAD_TIMEOUT_MS;
+}
+
 function showDropError(message) {
   if (!els.dropZone) return;
   if (els.dropError) els.dropError.textContent = message;
@@ -1470,8 +1476,25 @@ function loadFile(file) {
   const url = URL.createObjectURL(file);
   const previousUrl = state.sourceUrl;
   const isVideo = type.startsWith("video/");
+  let target = null;
+  let timedOut = false;
+  let loadTimer = 0;
+  const clearLoadTimer = () => {
+    if (loadTimer) { clearTimeout(loadTimer); loadTimer = 0; }
+  };
+  loadTimer = setTimeout(() => {
+    timedOut = true;
+    loadTimer = 0;
+    URL.revokeObjectURL(url);
+    showDropError("That file took too long to load. Try a smaller file or re-save it.");
+    if (target) {
+      if (isVideo) { target.removeAttribute("src"); target.load(); }
+      else { target.src = ""; }
+    }
+  }, sourceLoadTimeoutMs());
   if (isVideo) {
     const vid = document.createElement("video");
+    target = vid;
     vid.src = url; vid.muted = true; vid.playsInline = true; vid.loop = true;
     vid.addEventListener("play", () => { syncVideoControl(); startVideoLoop(); });
     vid.addEventListener("pause", () => {
@@ -1490,6 +1513,8 @@ function loadFile(file) {
     });
     vid.addEventListener("emptied", syncVideoControl);
     vid.addEventListener("loadedmetadata", () => {
+      clearLoadTimer();
+      if (timedOut) return;
       stopVideoLoop();
       if (state.video && state.video !== vid) state.video.pause();
       state.video = vid;
@@ -1522,13 +1547,18 @@ function loadFile(file) {
       setDropZoneState("idle");
     }, { once: true });
     vid.addEventListener("error", () => {
+      clearLoadTimer();
+      if (timedOut) return;
       URL.revokeObjectURL(url);
       syncVideoControl();
       showDropError("Couldn’t play this video. Try MP4 (H.264) or WebM (VP9).");
     }, { once: true });
   } else {
     const img = new Image();
+    target = img;
     img.onload = () => {
+      clearLoadTimer();
+      if (timedOut) return;
       stopVideoLoop();
       if (state.video) { state.video.pause(); state.video = null; }
       state.videoHasAudio = false;
@@ -1571,6 +1601,8 @@ function loadFile(file) {
       setDropZoneState("idle");
     };
     img.onerror = () => {
+      clearLoadTimer();
+      if (timedOut) return;
       URL.revokeObjectURL(url);
       showDropError("Couldn’t decode this file. Try re-saving it as PNG or MP4, then open it again.");
     };
@@ -2004,20 +2036,40 @@ function seekVideoFrame(video, t) {
   }));
 }
 
+function releasePendingRevoke() {
+  if (state.pendingRevokeUrl) {
+    URL.revokeObjectURL(state.pendingRevokeUrl);
+    state.pendingRevokeUrl = null;
+  }
+}
+
 async function exportVideo() {
   const video = state.video;
   if (!video) { showToast("Load a video before exporting."); return; }
+  if (state.videoExporting) return;
   const size = videoOutputSize();
   const sizeError = videoExportSizeError(size.w, size.h);
   if (sizeError) { showToast(sizeError, 6000); return; }
-  const support = await ensureExportSupport(size.w, size.h);
+  // Claim the busy flag before the wide-support await, otherwise a second click
+  // during that await starts a second encoder on the same video.
+  state.videoExporting = true;
+  let support;
+  try {
+    support = await ensureExportSupport(size.w, size.h);
+  } catch (err) {
+    state.videoExporting = false;
+    showToast(`Export failed: ${(err && err.message) || err}`, 6000);
+    return;
+  }
   const format = state.opts.exportFormat === "mp4" ? "mp4" : "webm";
   if (format === "mp4" && !support.mp4) {
+    state.videoExporting = false;
     syncExportControls();
     showToast(support.mp4Reason, 6000);
     return;
   }
   if (format === "webm" && !support.webm) {
+    state.videoExporting = false;
     showToast("This browser cannot encode WebM video.", 6000);
     return;
   }
@@ -2026,7 +2078,6 @@ async function exportVideo() {
   const total = Math.max(1, Math.round(duration * VIDEO_FPS));
   const bitrate = Math.min(40000000, Math.round(VIDEO_BITRATE * (size.w * size.h) / (1280 * 720)));
 
-  state.videoExporting = true;
   state.videoExportCancel = false;
   state.videoExportFrames = 0;
   state.videoExportTotal = total;
@@ -2133,10 +2184,7 @@ async function exportVideo() {
     try {
       if (encoder && encoder.state !== "closed") encoder.close();
     } catch (err) {}
-    if (state.pendingRevokeUrl) {
-      URL.revokeObjectURL(state.pendingRevokeUrl);
-      state.pendingRevokeUrl = null;
-    }
+    releasePendingRevoke();
     state.videoExportError = null;
     state.videoExporting = false;
     state.videoExportCancel = false;
@@ -2160,13 +2208,22 @@ async function exportVideo() {
 async function exportStillVideo(full, opts) {
   const w = evenSize(full.w);
   const h = evenSize(full.h);
-  const support = await ensureExportSupport(w, h);
+  if (state.videoExporting) return;
+  state.videoExporting = true;
+  let support;
+  try {
+    support = await ensureExportSupport(w, h);
+  } catch (err) {
+    state.videoExporting = false;
+    showToast(`Export failed: ${(err && err.message) || err}`, 6000);
+    return;
+  }
   if (!support.webm) {
+    state.videoExporting = false;
     showToast("This browser cannot encode WebM video.", 6000);
     return;
   }
   const bitrate = Math.min(40000000, Math.round(VIDEO_BITRATE * (w * h) / (1280 * 720)));
-  state.videoExporting = true;
   state.videoExportCancel = false;
   state.videoExportError = null;
   state.videoExportFrames = 0;
@@ -2233,6 +2290,7 @@ async function exportStillVideo(full, opts) {
     try {
       if (encoder && encoder.state !== "closed") encoder.close();
     } catch (err) {}
+    releasePendingRevoke();
     state.videoExportError = null;
     state.videoExporting = false;
     state.videoExportCancel = false;
@@ -3280,8 +3338,16 @@ function setupEventListeners() {
   window.addEventListener("pointerup", handlePointerUp);
   window.addEventListener("pointercancel", handlePointerUp);
 
+  function closeShortcuts(modal) {
+    if (!modal) return;
+    const invoker = modal.__gcInvoker;
+    modal.remove();
+    if (invoker && invoker.isConnected && typeof invoker.focus === "function") invoker.focus();
+  }
+
   function showShortcuts() {
     if (document.querySelector(".modal-backdrop")) return;
+    const invoker = document.activeElement;
     const modal = document.createElement("div");
     modal.className = "modal-backdrop";
     modal.innerHTML = `
@@ -3309,9 +3375,19 @@ function setupEventListeners() {
         <button class="btn btn-primary" type="button" data-close-modal>Got it</button>
       </div>
     `;
+    modal.__gcInvoker = invoker;
     document.body.appendChild(modal);
     modal.addEventListener("click", (e) => {
-      if (e.target === modal || e.target.hasAttribute("data-close-modal")) modal.remove();
+      if (e.target === modal || e.target.hasAttribute("data-close-modal")) closeShortcuts(modal);
+    });
+    modal.addEventListener("keydown", (e) => {
+      if (e.key !== "Tab") return;
+      const focusables = [...modal.querySelectorAll(
+        "button, [href], input, select, textarea, [tabindex]:not([tabindex='-1'])")].filter(el => !el.disabled);
+      if (!focusables.length) return;
+      const first = focusables[0], last = focusables[focusables.length - 1];
+      if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+      else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
     });
     const closeBtn = modal.querySelector("[data-close-modal]");
     if (closeBtn) closeBtn.focus();
@@ -3432,6 +3508,12 @@ function setupEventListeners() {
     const target = e.target;
     const typing = target && target.matches && target.matches("input, select, textarea");
     const textEntry = target && target.matches && target.matches('input[type="text"], input[type="search"], input[type="number"], textarea');
+    const openModal = document.querySelector(".modal-backdrop");
+    if (openModal && e.code === "Escape") {
+      e.preventDefault();
+      closeShortcuts(openModal);
+      return;
+    }
 
     if ((e.ctrlKey || e.metaKey) && !e.shiftKey && e.code === "KeyO") {
       e.preventDefault();
@@ -3455,8 +3537,6 @@ function setupEventListeners() {
       return;
     }
     if (e.code === "Escape" && !typing) {
-      const modal = document.querySelector(".modal-backdrop");
-      if (modal) { modal.remove(); return; }
       closeAllMenus();
       if (state.fullPage) { setFullPage(false); return; }
       if (state.compare) { state.compare = false; scheduleRender(0); }

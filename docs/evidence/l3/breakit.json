@@ -1,0 +1,115 @@
+{
+  "rows": [
+    {
+      "name": "chromium: SVG special characters stay valid XML",
+      "ok": true,
+      "detail": "{\"parse\": true, \"count\": 10, \"bad\": [], \"rect\": \"#fff\\\"&<\", \"transparent\": true}"
+    },
+    {
+      "name": "chromium: a hung source falls back to the error state",
+      "ok": true,
+      "detail": "{\"state\": \"error\", \"error\": \"That file took too long to load. Try a smaller file or re-save it.\", \"revoked\": 1}"
+    },
+    {
+      "name": "chromium: a second export click cannot start a second run",
+      "ok": true,
+      "detail": "{\"calls\": 1, \"busy\": false}"
+    },
+    {
+      "name": "chromium: a failed still export revokes its replaced source",
+      "ok": true,
+      "detail": "{\"revoked\": true, \"pending\": null}"
+    },
+    {
+      "name": "chromium: Escape closes the shortcuts modal from a form control",
+      "ok": true,
+      "detail": "{\"open\": false, \"focus\": \"canvas-area\"}"
+    },
+    {
+      "name": "chromium: focus is trapped inside the modal",
+      "ok": true,
+      "detail": "[true, true, true, true, true]"
+    },
+    {
+      "name": "chromium: a corrupt image reports an error and a good file still loads",
+      "ok": true,
+      "detail": "{\"state\": \"error\", \"error\": \"Couldn\\u2019t decode this file. Try re-saving it as PNG or MP4, then open it again.\", \"recovered\": true}"
+    },
+    {
+      "name": "chromium: a non-image type is rejected with a message",
+      "ok": true,
+      "detail": "{\"state\": \"error\", \"error\": \"That file type is not supported. Try a PNG, JPG or WebP image, or a WebM/MP4 video.\"}"
+    },
+    {
+      "name": "chromium: an SVG input cannot run script",
+      "ok": true,
+      "detail": "{\"pwned\": null, \"content\": true, \"state\": \"idle\"}"
+    },
+    {
+      "name": "chromium: 320 px zoom menu stays inside the viewport",
+      "ok": true,
+      "detail": "{\"sw\": 320, \"cw\": 320, \"left\": 102, \"right\": 292, \"visible\": true, \"minLeft\": 103, \"maxRight\": 291}"
+    },
+    {
+      "name": "chromium: no console or page errors during the probes",
+      "ok": true,
+      "detail": "[]"
+    },
+    {
+      "name": "firefox: SVG special characters stay valid XML",
+      "ok": true,
+      "detail": "{\"parse\": true, \"count\": 10, \"bad\": [], \"rect\": \"#fff\\\"&<\", \"transparent\": true}"
+    },
+    {
+      "name": "firefox: a hung source falls back to the error state",
+      "ok": true,
+      "detail": "{\"state\": \"error\", \"error\": \"That file took too long to load. Try a smaller file or re-save it.\", \"revoked\": 1}"
+    },
+    {
+      "name": "firefox: a second export click cannot start a second run",
+      "ok": true,
+      "detail": "{\"calls\": 1, \"busy\": false}"
+    },
+    {
+      "name": "firefox: a failed still export revokes its replaced source",
+      "ok": true,
+      "detail": "{\"revoked\": true, \"pending\": null}"
+    },
+    {
+      "name": "firefox: Escape closes the shortcuts modal from a form control",
+      "ok": true,
+      "detail": "{\"open\": false, \"focus\": \"canvas-area\"}"
+    },
+    {
+      "name": "firefox: focus is trapped inside the modal",
+      "ok": true,
+      "detail": "[true, true, true, true, true]"
+    },
+    {
+      "name": "firefox: a corrupt image reports an error and a good file still loads",
+      "ok": true,
+      "detail": "{\"state\": \"error\", \"error\": \"Couldn\\u2019t decode this file. Try re-saving it as PNG or MP4, then open it again.\", \"recovered\": true}"
+    },
+    {
+      "name": "firefox: a non-image type is rejected with a message",
+      "ok": true,
+      "detail": "{\"state\": \"error\", \"error\": \"That file type is not supported. Try a PNG, JPG or WebP image, or a WebM/MP4 video.\"}"
+    },
+    {
+      "name": "firefox: an SVG input cannot run script",
+      "ok": true,
+      "detail": "{\"pwned\": null, \"content\": true, \"state\": \"idle\"}"
+    },
+    {
+      "name": "firefox: 320 px zoom menu stays inside the viewport",
+      "ok": true,
+      "detail": "{\"sw\": 320, \"cw\": 320, \"left\": 102, \"right\": 292, \"visible\": true, \"minLeft\": 103, \"maxRight\": 291}"
+    },
+    {
+      "name": "firefox: no console or page errors during the probes",
+      "ok": true,
+      "detail": "[]"
+    }
+  ],
+  "failures": 0
+}

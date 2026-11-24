@@ -1,0 +1,25 @@
+/home/mustafa/glyphcraft/tools/l3_breakit.py:182: SyntaxWarning: "\/" is an invalid escape sequence. Such sequences will not work in the future. Did you mean "\\/"? A raw string is also an option.
+  '<script>window.__gcPwned = 1;<\/script><rect width="40" height="40" fill="#fff"/></svg>';
+PASS chromium: SVG special characters stay valid XML: {"parse": true, "count": 10, "bad": [], "rect": "#fff\"&<", "transparent": true}
+PASS chromium: a hung source falls back to the error state: {"state": "error", "error": "That file took too long to load. Try a smaller file or re-save it.", "revoked": 1}
+PASS chromium: a second export click cannot start a second run: {"calls": 1, "busy": false}
+PASS chromium: a failed still export revokes its replaced source: {"revoked": true, "pending": null}
+PASS chromium: Escape closes the shortcuts modal from a form control: {"open": false, "focus": "canvas-area"}
+PASS chromium: focus is trapped inside the modal: [true, true, true, true, true]
+PASS chromium: a corrupt image reports an error and a good file still loads: {"state": "error", "error": "Couldn\u2019t decode this file. Try re-saving it as PNG or MP4, then open it again.", "recovered": true}
+PASS chromium: a non-image type is rejected with a message: {"state": "error", "error": "That file type is not supported. Try a PNG, JPG or WebP image, or a WebM/MP4 video."}
+PASS chromium: an SVG input cannot run script: {"pwned": null, "content": true, "state": "idle"}
+PASS chromium: 320 px zoom menu stays inside the viewport: {"sw": 320, "cw": 320, "left": 102, "right": 292, "visible": true, "minLeft": 103, "maxRight": 291}
+PASS chromium: no console or page errors during the probes: []
+PASS firefox: SVG special characters stay valid XML: {"parse": true, "count": 10, "bad": [], "rect": "#fff\"&<", "transparent": true}
+PASS firefox: a hung source falls back to the error state: {"state": "error", "error": "That file took too long to load. Try a smaller file or re-save it.", "revoked": 1}
+PASS firefox: a second export click cannot start a second run: {"calls": 1, "busy": false}
+PASS firefox: a failed still export revokes its replaced source: {"revoked": true, "pending": null}
+PASS firefox: Escape closes the shortcuts modal from a form control: {"open": false, "focus": "canvas-area"}
+PASS firefox: focus is trapped inside the modal: [true, true, true, true, true]
+PASS firefox: a corrupt image reports an error and a good file still loads: {"state": "error", "error": "Couldn\u2019t decode this file. Try re-saving it as PNG or MP4, then open it again.", "recovered": true}
+PASS firefox: a non-image type is rejected with a message: {"state": "error", "error": "That file type is not supported. Try a PNG, JPG or WebP image, or a WebM/MP4 video."}
+PASS firefox: an SVG input cannot run script: {"pwned": null, "content": true, "state": "idle"}
+PASS firefox: 320 px zoom menu stays inside the viewport: {"sw": 320, "cw": 320, "left": 102, "right": 292, "visible": true, "minLeft": 103, "maxRight": 291}
+PASS firefox: no console or page errors during the probes: []
+BREAKIT 22 probes, 0 failure(s)

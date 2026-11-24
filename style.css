@@ -1447,6 +1447,9 @@ body.reorder-active * { cursor: grabbing !important; }
   .menubar-left { gap: 2px; }
   .menubar-right { gap: 2px; }
   .zoom-level { min-width: 56px; }
+  /* The 190 px zoom menu is anchored to the right of the trigger; at 320 px
+     that puts its left edge at -24 px. Anchor it to the trigger's left edge. */
+  .zoom-menu { inset-inline-end: auto; inset-inline-start: 0; }
 }
 
 @media (max-width: 420px) {

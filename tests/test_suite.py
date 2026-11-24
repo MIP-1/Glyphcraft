@@ -1069,10 +1069,11 @@ with sync_playwright() as p:
     })""")
     record("dark theme: moon icon, action label", dark_icons["moon"] != "none" and dark_icons["sun"] == "none" and dark_icons["label"] == "Switch to light theme", json.dumps(dark_icons))
 
+    stored_theme = page.evaluate("() => localStorage.getItem('glyphcraft-theme')")
     page.reload(wait_until="load")
     page.wait_for_timeout(700)
     theme = page.evaluate("() => document.documentElement.dataset.theme")
-    record("theme persists after reload", theme == "dark", theme)
+    record("theme persists after reload", theme == "dark", f"{theme} stored={stored_theme}")
     record("empty state after reload", page.is_visible("#drop-zone") and page.inner_text("#status-bar") == "No image loaded")
     with page.expect_file_chooser() as chooser:
         page.click("#open-file-btn")
@@ -1181,6 +1182,189 @@ with sync_playwright() as p:
     record("360px action bar solid + full width both themes", actionbar_ok,
            json.dumps({"dark": small_dark, "light": small_light}))
     mctx.close()
+
+    # ---- L3 audit fixes -------------------------------------------------
+    l3p = browser.new_page(viewport={"width": 1280, "height": 900})
+    l3_errors = []
+    l3p.on("pageerror", lambda e: l3_errors.append(str(e)))
+    l3p.goto(URL, wait_until="load")
+    l3p.wait_for_timeout(400)
+
+    # S1: SVG export must produce well-formed XML and decode back the chars.
+    svg_probe = l3p.evaluate("""() => {
+      const c = document.createElement('canvas');
+      c.width = 60; c.height = 30;
+      const x = c.getContext('2d');
+      for (let i = 0; i < 60; i++) {
+        const v = 40 + i * 3;
+        x.fillStyle = `rgb(${v},${v},${v})`;
+        x.fillRect(i, 0, 1, 30);
+      }
+      const base = { offset: 0, ramp: { chars: ['A','<','B','&','C','"'] },
+        transparentBg: false, bgColor: '#fff"&<', colorMode: 'mono',
+        palette: null, monoColor: '#000"&<', depth: 6,
+        preApplied: true, autoLevels: false, adj: {} };
+      const svg = canvasToSvg(c, base);
+      const doc = new DOMParser().parseFromString(svg, 'image/svg+xml');
+      const err = doc.querySelector('parsererror');
+      const texts = [...doc.querySelectorAll('text')].map(t => t.textContent);
+      const allowed = new Set(base.ramp.chars);
+      const rect = doc.querySelector('rect');
+      return {
+        parseError: err ? err.textContent.slice(0, 120) : null,
+        textCount: texts.length,
+        badChars: [...new Set(texts.filter(t => !allowed.has(t)))],
+        rectFill: rect ? rect.getAttribute('fill') : null,
+        monoFill: doc.querySelector('text') ? doc.querySelector('text').getAttribute('fill') : null,
+        rawLt: /<text[^>]*>[^<]*</.test(svg)
+      };
+    }""")
+    svg_ok = (svg_probe["parseError"] is None and svg_probe["textCount"] > 0
+              and not svg_probe["badChars"] and svg_probe["rectFill"] == '#fff"&<'
+              and svg_probe["monoFill"] == '#000"&<')
+    record("SVG export escapes text and fills and parses as XML", svg_ok, json.dumps(svg_probe))
+
+    # S2: a source that never fires load/error must not stay "loading".
+    timeout_probe = l3p.evaluate("""async () => {
+      const origImage = window.Image;
+      const origRevoke = URL.revokeObjectURL;
+      const revoked = [];
+      URL.revokeObjectURL = (u) => { revoked.push(String(u)); return origRevoke.call(URL, u); };
+      window.__gcSourceLoadTimeoutMs = 300;
+      window.Image = function () {
+        const img = document.createElement('img');
+        Object.defineProperty(img, 'src', { get() { return ''; }, set() {} });
+        return img;
+      };
+      const file = new File([new Uint8Array(64)], 'never-loads.png', { type: 'image/png' });
+      loadFile(file);
+      const loadingState = document.getElementById('drop-zone').dataset.state;
+      await new Promise(r => setTimeout(r, 900));
+      const out = {
+        loadingState,
+        state: document.getElementById('drop-zone').dataset.state,
+        error: (document.querySelector('.drop-error') || {}).textContent || '',
+        revoked: revoked.length
+      };
+      window.Image = origImage;
+      URL.revokeObjectURL = origRevoke;
+      delete window.__gcSourceLoadTimeoutMs;
+      return out;
+    }""")
+    timeout_ok = (timeout_probe["loadingState"] == "loading"
+                  and timeout_probe["state"] == "error"
+                  and timeout_probe["error"] != ""
+                  and timeout_probe["revoked"] >= 1)
+    record("source load times out and returns to the error state", timeout_ok,
+           json.dumps(timeout_probe))
+
+    # S3: two export clicks during the support await must start one export.
+    claim_probe = l3p.evaluate("""async () => {
+      const saved = { video: state.video, sourceType: state.sourceType,
+                      sourceW: state.sourceW, sourceH: state.sourceH,
+                      fmt: state.opts.exportFormat };
+      const origSupport = ensureExportSupport;
+      state.video = { paused: true };
+      state.sourceType = 'video';
+      state.sourceW = 320; state.sourceH = 240;
+      state.opts.exportFormat = 'webm';
+      let calls = 0;
+      ensureExportSupport = () => { calls++; return new Promise(r => setTimeout(() => r({ webm: false, mp4: false }), 250)); };
+      const p1 = exportVideo();
+      const p2 = exportVideo();
+      const busyAfterFirst = state.videoExporting;
+      await Promise.all([p1, p2]);
+      ensureExportSupport = origSupport;
+      const out = { calls, busyAfterFirst, busyAfter: state.videoExporting };
+      state.video = saved.video; state.sourceType = saved.sourceType;
+      state.sourceW = saved.sourceW; state.sourceH = saved.sourceH;
+      state.opts.exportFormat = saved.fmt;
+      return out;
+    }""")
+    claim_ok = claim_probe["calls"] == 1 and claim_probe["busyAfterFirst"] is True and claim_probe["busyAfter"] is False
+    record("video export claims the busy flag before awaiting support", claim_ok,
+           json.dumps(claim_probe))
+
+    # S4: a failed still-video export must revoke the replaced source URL.
+    revoke_probe = l3p.evaluate("""async () => {
+      const origSupport = ensureExportSupport;
+      const origLoad = loadMuxer;
+      const origRevoke = URL.revokeObjectURL;
+      const revoked = [];
+      URL.revokeObjectURL = (u) => { revoked.push(String(u)); return origRevoke.call(URL, u); };
+      ensureExportSupport = async () => ({ webm: true, mp4: false, webmCodec: 'vp8', mp4Codec: '' });
+      loadMuxer = async () => { throw new Error('muxer unavailable'); };
+      const url = URL.createObjectURL(new Blob(['x'], { type: 'image/png' }));
+      state.pendingRevokeUrl = url;
+      const opts = { offset: 0, ramp: { chars: ['#'] }, transparentBg: true,
+        bgColor: '#000', colorMode: 'mono', palette: null, monoColor: '#fff',
+        depth: 4, preApplied: true, autoLevels: false, adj: {} };
+      await exportStillVideo({ w: 320, h: 240 }, opts);
+      const out = { revoked: revoked.some(u => u === url), pending: state.pendingRevokeUrl,
+                    exporting: state.videoExporting };
+      ensureExportSupport = origSupport;
+      loadMuxer = origLoad;
+      URL.revokeObjectURL = origRevoke;
+      return out;
+    }""")
+    record("exportStillVideo releases the pending blob URL on failure",
+           revoke_probe["revoked"] is True and revoke_probe["pending"] is None
+           and revoke_probe["exporting"] is False, json.dumps(revoke_probe))
+
+    # S5: shortcuts modal traps focus, closes even from a form control, restores focus.
+    l3p.evaluate("() => { document.getElementById('canvas-area').focus(); }")
+    l3p.keyboard.press("?")
+    l3p.wait_for_timeout(200)
+    modal_open = l3p.evaluate("() => !!document.querySelector('.modal-backdrop')")
+    focus_start = l3p.evaluate("() => !!document.activeElement.closest('.modal-card')")
+    l3p.keyboard.press("Tab")
+    l3p.keyboard.press("Tab")
+    focus_trapped = l3p.evaluate("() => !!document.activeElement.closest('.modal-card')")
+    l3p.evaluate("""() => {
+      const i = document.querySelector('.panel input[type=number]') || document.querySelector('#file-input');
+      i.focus();
+    }""")
+    focus_was_input = l3p.evaluate("() => document.activeElement.matches('input')")
+    l3p.keyboard.press("Escape")
+    l3p.wait_for_timeout(200)
+    modal_closed = l3p.evaluate("() => !document.querySelector('.modal-backdrop')")
+    focus_restored = l3p.evaluate("() => document.activeElement && document.activeElement.id")
+    record("shortcuts modal traps focus, closes on Escape and restores focus",
+           modal_open and focus_start and focus_trapped and focus_was_input
+           and modal_closed and focus_restored == "canvas-area",
+           json.dumps({"open": modal_open, "focusInside": focus_start,
+                       "trapped": focus_trapped, "escapeFromInput": focus_was_input,
+                       "closed": modal_closed, "focus": focus_restored}))
+
+    # S6: at 320 px the open zoom menu must stay inside the viewport.
+    l3_320 = browser.new_page(viewport={"width": 320, "height": 640})
+    l3_320.goto(URL, wait_until="load")
+    l3_320.set_input_files("#file-input", TEST_IMG)
+    l3_320.wait_for_selector(".canvas-area.has-content", timeout=15000)
+    l3_320.wait_for_timeout(600)
+    l3_320.click("#zoom-level")
+    l3_320.wait_for_timeout(300)
+    fit320 = l3_320.evaluate("""() => {
+      const m = document.querySelector('.menubar');
+      const z = document.getElementById('zoom-menu');
+      const r = z.getBoundingClientRect();
+      const items = [...z.querySelectorAll('.menu-item')].map(e => {
+        const q = e.getBoundingClientRect();
+        return [Math.round(q.left), Math.round(q.right)];
+      });
+      const visible = getComputedStyle(z).visibility === 'visible';
+      return { scrollW: m.scrollWidth, clientW: m.clientWidth,
+               menu: [Math.round(r.left), Math.round(r.right)], visible,
+               minLeft: Math.min(...items.map(i => i[0])),
+               maxRight: Math.max(...items.map(i => i[1])) };
+    }""")
+    zoom320_ok = (fit320["scrollW"] <= fit320["clientW"] + 1 and fit320["visible"]
+                  and fit320["minLeft"] >= 0 and fit320["maxRight"] <= 320)
+    record("320px zoom menu stays inside the viewport", zoom320_ok, json.dumps(fit320))
+
+    record("no page errors in L3 probes", not l3_errors, json.dumps(l3_errors[:3]))
+    l3_320.close()
+    l3p.close()
 
     browser.close()
 

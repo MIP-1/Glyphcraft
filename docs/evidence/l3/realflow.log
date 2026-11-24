@@ -1,0 +1,35 @@
+PASS chromium: empty state: No image loaded
+PASS chromium: image loads at native size: 100%
+900×600
+74ms
+PASS chromium: presets apply and change: {"first": {"mode": "script", "colorMode": "mono", "mono": "#5dff8a", "bg": "#03140a", "effects": ["crt", "grain"]}, "second": {"mode": "script", "colorMode": "mono", "mono": "#1b1a17", "bg": "#f2ead8", "effects": ["halftone"]}}
+PASS chromium: export image downloads PNG: chromium-image.png png 312660 B
+PASS chromium: undo and redo restore the preset: {"undone": {"mode": "script", "colorMode": "mono", "mono": "#5dff8a", "bg": "#03140a", "effects": ["crt", "grain"]}, "redone": {"mode": "script", "colorMode": "mono", "mono": "#1b1a17", "bg": "#f2ead8", "effects": ["halftone"]}}
+PASS chromium: video loads at native size: 100%
+320×240
+31ms
+PASS chromium: play, pause and seek work: {"playing": {"paused": false, "t": 0.1588}, "paused": true, "seeked": 1}
+PASS chromium: export video frame downloads PNG: chromium-video-frame.png png
+PASS chromium: export video WebM: chromium-video.webm webm 245134 B
+PASS chromium: export video MP4: chromium-video.mp4 mp4
+PASS chromium: theme switch both ways: ["light", "dark", "light"]
+PASS chromium: 360 px mobile layout: {"overflow": 0, "sheet": "relative", "menu": "inline-flex"}
+PASS chromium: no console or page errors: []
+PASS firefox: empty state: No image loaded
+PASS firefox: image loads at native size: 100%
+900×600
+46ms
+PASS firefox: presets apply and change: {"first": {"mode": "script", "colorMode": "mono", "mono": "#5dff8a", "bg": "#03140a", "effects": ["crt", "grain"]}, "second": {"mode": "script", "colorMode": "mono", "mono": "#1b1a17", "bg": "#f2ead8", "effects": ["halftone"]}}
+PASS firefox: export image downloads PNG: firefox-image.png png 385596 B
+PASS firefox: undo and redo restore the preset: {"undone": {"mode": "script", "colorMode": "mono", "mono": "#5dff8a", "bg": "#03140a", "effects": ["crt", "grain"]}, "redone": {"mode": "script", "colorMode": "mono", "mono": "#1b1a17", "bg": "#f2ead8", "effects": ["halftone"]}}
+PASS firefox: video loads at native size: 100%
+320×240
+121ms
+PASS firefox: play, pause and seek work: {"playing": {"paused": false, "t": 0.486333}, "paused": true, "seeked": 1}
+PASS firefox: export video frame downloads PNG: firefox-video-frame.png png
+PASS firefox: export video WebM: firefox-video.webm webm 526768 B
+PASS firefox: export video MP4: firefox-video.mp4 mp4
+PASS firefox: theme switch both ways: ["light", "dark", "light"]
+PASS firefox: 360 px mobile layout: {"overflow": 0, "sheet": "relative", "menu": "inline-flex"}
+PASS firefox: no console or page errors: []
+REALFLOW 26 checks, 0 failure(s) -> /home/mustafa/glyphcraft/docs/evidence/l3/realflow.json

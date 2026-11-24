@@ -1,0 +1,135 @@
+{
+  "rows": [
+    {
+      "name": "chromium: empty state",
+      "ok": true,
+      "detail": "No image loaded"
+    },
+    {
+      "name": "chromium: image loads at native size",
+      "ok": true,
+      "detail": "100%\n900\u00d7600\n74ms"
+    },
+    {
+      "name": "chromium: presets apply and change",
+      "ok": true,
+      "detail": "{\"first\": {\"mode\": \"script\", \"colorMode\": \"mono\", \"mono\": \"#5dff8a\", \"bg\": \"#03140a\", \"effects\": [\"crt\", \"grain\"]}, \"second\": {\"mode\": \"script\", \"colorMode\": \"mono\", \"mono\": \"#1b1a17\", \"bg\": \"#f2ead8\", \"effects\": [\"halftone\"]}}"
+    },
+    {
+      "name": "chromium: export image downloads PNG",
+      "ok": true,
+      "detail": "chromium-image.png png 312660 B"
+    },
+    {
+      "name": "chromium: undo and redo restore the preset",
+      "ok": true,
+      "detail": "{\"undone\": {\"mode\": \"script\", \"colorMode\": \"mono\", \"mono\": \"#5dff8a\", \"bg\": \"#03140a\", \"effects\": [\"crt\", \"grain\"]}, \"redone\": {\"mode\": \"script\", \"colorMode\": \"mono\", \"mono\": \"#1b1a17\", \"bg\": \"#f2ead8\", \"effects\": [\"halftone\"]}}"
+    },
+    {
+      "name": "chromium: video loads at native size",
+      "ok": true,
+      "detail": "100%\n320\u00d7240\n31ms"
+    },
+    {
+      "name": "chromium: play, pause and seek work",
+      "ok": true,
+      "detail": "{\"playing\": {\"paused\": false, \"t\": 0.1588}, \"paused\": true, \"seeked\": 1}"
+    },
+    {
+      "name": "chromium: export video frame downloads PNG",
+      "ok": true,
+      "detail": "chromium-video-frame.png png"
+    },
+    {
+      "name": "chromium: export video WebM",
+      "ok": true,
+      "detail": "chromium-video.webm webm 245134 B"
+    },
+    {
+      "name": "chromium: export video MP4",
+      "ok": true,
+      "detail": "chromium-video.mp4 mp4"
+    },
+    {
+      "name": "chromium: theme switch both ways",
+      "ok": true,
+      "detail": "[\"light\", \"dark\", \"light\"]"
+    },
+    {
+      "name": "chromium: 360 px mobile layout",
+      "ok": true,
+      "detail": "{\"overflow\": 0, \"sheet\": \"relative\", \"menu\": \"inline-flex\"}"
+    },
+    {
+      "name": "chromium: no console or page errors",
+      "ok": true,
+      "detail": "[]"
+    },
+    {
+      "name": "firefox: empty state",
+      "ok": true,
+      "detail": "No image loaded"
+    },
+    {
+      "name": "firefox: image loads at native size",
+      "ok": true,
+      "detail": "100%\n900\u00d7600\n46ms"
+    },
+    {
+      "name": "firefox: presets apply and change",
+      "ok": true,
+      "detail": "{\"first\": {\"mode\": \"script\", \"colorMode\": \"mono\", \"mono\": \"#5dff8a\", \"bg\": \"#03140a\", \"effects\": [\"crt\", \"grain\"]}, \"second\": {\"mode\": \"script\", \"colorMode\": \"mono\", \"mono\": \"#1b1a17\", \"bg\": \"#f2ead8\", \"effects\": [\"halftone\"]}}"
+    },
+    {
+      "name": "firefox: export image downloads PNG",
+      "ok": true,
+      "detail": "firefox-image.png png 385596 B"
+    },
+    {
+      "name": "firefox: undo and redo restore the preset",
+      "ok": true,
+      "detail": "{\"undone\": {\"mode\": \"script\", \"colorMode\": \"mono\", \"mono\": \"#5dff8a\", \"bg\": \"#03140a\", \"effects\": [\"crt\", \"grain\"]}, \"redone\": {\"mode\": \"script\", \"colorMode\": \"mono\", \"mono\": \"#1b1a17\", \"bg\": \"#f2ead8\", \"effects\": [\"halftone\"]}}"
+    },
+    {
+      "name": "firefox: video loads at native size",
+      "ok": true,
+      "detail": "100%\n320\u00d7240\n121ms"
+    },
+    {
+      "name": "firefox: play, pause and seek work",
+      "ok": true,
+      "detail": "{\"playing\": {\"paused\": false, \"t\": 0.486333}, \"paused\": true, \"seeked\": 1}"
+    },
+    {
+      "name": "firefox: export video frame downloads PNG",
+      "ok": true,
+      "detail": "firefox-video-frame.png png"
+    },
+    {
+      "name": "firefox: export video WebM",
+      "ok": true,
+      "detail": "firefox-video.webm webm 526768 B"
+    },
+    {
+      "name": "firefox: export video MP4",
+      "ok": true,
+      "detail": "firefox-video.mp4 mp4"
+    },
+    {
+      "name": "firefox: theme switch both ways",
+      "ok": true,
+      "detail": "[\"light\", \"dark\", \"light\"]"
+    },
+    {
+      "name": "firefox: 360 px mobile layout",
+      "ok": true,
+      "detail": "{\"overflow\": 0, \"sheet\": \"relative\", \"menu\": \"inline-flex\"}"
+    },
+    {
+      "name": "firefox: no console or page errors",
+      "ok": true,
+      "detail": "[]"
+    }
+  ],
+  "failures": 0
+}
