@@ -3943,3 +3943,28 @@ moved. Four earlier attempts are kept as `attempt-*.log` and do not count. All
 68 screenshots were opened and described
 (`docs/evidence/l2/screenshot-review.md`); against the final set only the live
 canvas and the status render-time digits differ.
+
+### L3 — audit, six fixes, closeout — STATUS: IN PROGRESS (2026-11-24)
+
+The L3 audit started read-only (`docs/evidence/l3/audit-raw.md`, 20 security
+surfaces and 22 lifecycle/UI candidates with file:line). Six were reproduced as
+failing G5 checks first and fixed; the rest are reported open with reasons in
+`docs/evidence/l3/report.md`.
+
+| Fix | Severity | What was wrong | Proof |
+|---|---|---|---|
+| S1 XML escape | low | SVG export wrote the charset char and `bgColor`/fills raw; the old escape map was a no-op | RED parse error at line 1 col 128, 0 `<text>`; GREEN XML parses, 12 `<text>`, fills decode back |
+| S2 source timeout | medium | an image/video that never fired load/error left the drop zone on “loading” for ever | RED still `loading`, 0 revocations; GREEN error state + message + revoked URL at the 300 ms seam |
+| S3 export claim | medium | the busy flag was set after `await ensureExportSupport`, so two clicks started two encoders | RED 2 support probes, `busyAfterFirst false`; GREEN 1 probe, true then false |
+| S4 still-export revoke | medium | `exportStillVideo().finally` never revoked `pendingRevokeUrl` | RED URL still live after a failed export; GREEN revoked, state cleared |
+| S5 modal keyboard | low | Escape ignored from a form control, focus not restored, no Tab trap | RED modal stayed open, focus left after 2 Tabs; GREEN closes, traps, focus back on `canvas-area` |
+| S6 320 px zoom menu | medium (visual) | anchored to the trigger's right edge: menu left −24 px, labels cut | RED `[-24, 166]`; GREEN `[102, 292]`, menubar 320 = 320 both |
+
+Tests: G5 **174 → 181** (six fixes plus a page-error guard); `tests/gate/run_gate.py`
+expects 181. `golden_check.py` **200/200 exact (0/255)**; `npm run build` JS
+228,149 → 207,439 bytes; `tools/dist_smoke.py` source and dist hash
+`4135467496`. Break-it 22/22 and real flow 26/26 in Chromium and Firefox
+(`docs/evidence/l3/breakit.log`, `realflow.log`); MP4 and WebM both exported and
+both opened as `ftyp`/WebM containers, console errors `[]`.
+
+GATE-RESULTS-L3

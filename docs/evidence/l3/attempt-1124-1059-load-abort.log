@@ -1,0 +1,93 @@
+npm notice run glyphcraft@1.0.0 gate
+npm notice run python tests/gate/run_gate.py
+G1 PASS token lint: 0 violation(s)
+G2 PASS theme parity: 0 violation(s), 73352 element/state checks, 10 cells, 84 scans
+G3 PASS screenshots: 58 captured in docs/evidence/l3/
+  docs/evidence/l3/dark-1280-fullest-top.png
+  docs/evidence/l3/dark-1280-fullest-effects.png
+  docs/evidence/l3/dark-1280-file-menu.png
+  docs/evidence/l3/dark-1280-view-menu.png
+  docs/evidence/l3/dark-1280-edit-menu.png
+  docs/evidence/l3/dark-1280-zoom-menu.png
+  docs/evidence/l3/dark-1280-size-picker.png
+  docs/evidence/l3/dark-1280-select-focus.png
+  docs/evidence/l3/dark-1280-focus-theme.png
+  docs/evidence/l3/dark-1280-hover-theme-tooltip.png
+  docs/evidence/l3/dark-1280-hover-preset.png
+  docs/evidence/l3/dark-1280-hover-primary.png
+  docs/evidence/l3/dark-360-fullest-top.png
+  docs/evidence/l3/dark-360-fullest-effects.png
+  docs/evidence/l3/dark-360-mobile-menu.png
+  docs/evidence/l3/dark-360-zoom-menu.png
+  docs/evidence/l3/dark-360-size-picker.png
+  docs/evidence/l3/dark-360-select-focus.png
+  docs/evidence/l3/dark-360-focus-theme.png
+  docs/evidence/l3/dark-360-hover-theme-tooltip.png
+  docs/evidence/l3/dark-360-hover-preset.png
+  docs/evidence/l3/dark-360-hover-primary.png
+  docs/evidence/l3/light-1280-fullest-top.png
+  docs/evidence/l3/light-1280-fullest-effects.png
+  docs/evidence/l3/light-1280-file-menu.png
+  docs/evidence/l3/light-1280-view-menu.png
+  docs/evidence/l3/light-1280-edit-menu.png
+  docs/evidence/l3/light-1280-zoom-menu.png
+  docs/evidence/l3/light-1280-size-picker.png
+  docs/evidence/l3/light-1280-select-focus.png
+  docs/evidence/l3/light-1280-focus-theme.png
+  docs/evidence/l3/light-1280-hover-theme-tooltip.png
+  docs/evidence/l3/light-1280-hover-preset.png
+  docs/evidence/l3/light-1280-hover-primary.png
+  docs/evidence/l3/light-360-fullest-top.png
+  docs/evidence/l3/light-360-fullest-effects.png
+  docs/evidence/l3/light-360-mobile-menu.png
+  docs/evidence/l3/light-360-zoom-menu.png
+  docs/evidence/l3/light-360-size-picker.png
+  docs/evidence/l3/light-360-select-focus.png
+  docs/evidence/l3/light-360-focus-theme.png
+  docs/evidence/l3/light-360-hover-theme-tooltip.png
+  docs/evidence/l3/light-360-hover-preset.png
+  docs/evidence/l3/light-360-hover-primary.png
+  docs/evidence/l3/light-1280-real-clean-icon.png
+  docs/evidence/l3/light-1280-real-clean-T-light.png
+  docs/evidence/l3/light-1280-real-clean-reload-light.png
+  docs/evidence/l3/light-1280-host-dark-icon.png
+  docs/evidence/l3/light-1280-host-dark-T-light.png
+  docs/evidence/l3/light-1280-host-dark-reload-light.png
+  docs/evidence/l3/light-1280-host-os-light-os-light.png
+  docs/evidence/l3/light-360-real-clean-icon.png
+  docs/evidence/l3/light-360-real-clean-T-light.png
+  docs/evidence/l3/light-360-real-clean-reload-light.png
+  docs/evidence/l3/light-360-host-dark-icon.png
+  docs/evidence/l3/light-360-host-dark-T-light.png
+  docs/evidence/l3/light-360-host-dark-reload-light.png
+  docs/evidence/l3/light-360-host-os-light-os-light.png
+G4 PASS frame timings: dark 1280: median=16.700000000000728ms p95=900ms frames=119, dark 360: median=16.700000000000728ms p95=950ms frames=119, light 1280: median=16.700000000000728ms p95=1500ms frames=132, light 360: median=16.700000000000728ms p95=1099.9000000000015ms frames=126
+G5 PASS existing tests: REPORT WRITTEN 181 checks, 0 failures (198.8s)
+G6 PASS no Arabic: 0 violation(s)
+G7 PASS no Theme item in View menu
+G8 PASS top-bar geometry: 0 violation(s)
+node:events:505
+    throw er; // Unhandled 'error' event
+    ^
+
+Error: write EPIPE
+    at afterWriteDispatched (node:internal/stream_base_commons:159:15)
+    at writeGeneric (node:internal/stream_base_commons:150:3)
+    at Socket._writeGeneric (node:net:1262:11)
+    at Socket._write (node:net:1274:8)
+    at writeOrBuffer (node:internal/streams/writable:574:12)
+    at _write (node:internal/streams/writable:503:10)
+    at Writable.write (node:internal/streams/writable:512:10)
+    at PipeTransport.send (/home/mustafa/.local/lib/python3.14/site-packages/playwright/driver/package/lib/coreBundle.js:36134:25)
+    at dispatcherConnection.onmessage (/home/mustafa/.local/lib/python3.14/site-packages/playwright/driver/package/lib/coreBundle.js:72062:59)
+    at DispatcherConnection.sendEvent (/home/mustafa/.local/lib/python3.14/site-packages/playwright/driver/package/lib/coreBundle.js:20047:14)
+Emitted 'error' event on Socket instance at:
+    at emitErrorNT (node:internal/streams/destroy:170:8)
+    at emitErrorCloseNT (node:internal/streams/destroy:129:3)
+    at process.processTicksAndRejections (node:internal/process/task_queues:90:21) {
+  errno: -32,
+  code: 'EPIPE',
+  syscall: 'write'
+}
+
+Node.js v24.21.0

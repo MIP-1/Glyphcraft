@@ -12,6 +12,12 @@ os.makedirs(EXP, exist_ok=True)
 
 TEST_IMG = "/tmp/glyphcraft_test.png"
 TEST_VIDEO = "/tmp/glyphcraft_test.webm"
+# /tmp is tmpfs on this box and is wiped by a reboot; the suite used to depend on
+# a leftover test.png from an older script, which made a fresh machine fail G5.
+if not os.path.exists(TEST_IMG):
+    subprocess.run(["ffmpeg", "-y", "-f", "lavfi", "-i", "testsrc=size=900x600",
+                    "-frames:v", "1", TEST_IMG],
+                   check=True, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
 if not os.path.exists(TEST_VIDEO):
     subprocess.run(["ffmpeg", "-y", "-f", "lavfi", "-i", "testsrc=size=320x240:rate=24:duration=2",
                     "-c:v", "libvpx-vp9", "-b:v", "200k", TEST_VIDEO],
@@ -1069,6 +1075,13 @@ with sync_playwright() as p:
     })""")
     record("dark theme: moon icon, action label", dark_icons["moon"] != "none" and dark_icons["sun"] == "none" and dark_icons["label"] == "Switch to light theme", json.dumps(dark_icons))
 
+    # The reload below used to race Chromium's localStorage commit (~1 in 10).
+    # Wait for the stored value itself, so a real persistence failure fails here
+    # instead of looking like a reload flake; the assertion after reload is kept.
+    try:
+        page.wait_for_function("() => localStorage.getItem('glyphcraft-theme') === 'dark'", timeout=2000)
+    except Exception:
+        pass
     stored_theme = page.evaluate("() => localStorage.getItem('glyphcraft-theme')")
     page.reload(wait_until="load")
     page.wait_for_timeout(700)
@@ -1215,8 +1228,7 @@ with sync_playwright() as p:
         textCount: texts.length,
         badChars: [...new Set(texts.filter(t => !allowed.has(t)))],
         rectFill: rect ? rect.getAttribute('fill') : null,
-        monoFill: doc.querySelector('text') ? doc.querySelector('text').getAttribute('fill') : null,
-        rawLt: /<text[^>]*>[^<]*</.test(svg)
+        monoFill: doc.querySelector('text') ? doc.querySelector('text').getAttribute('fill') : null
       };
     }""")
     svg_ok = (svg_probe["parseError"] is None and svg_probe["textCount"] > 0

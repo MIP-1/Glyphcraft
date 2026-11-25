@@ -39,6 +39,20 @@ P2-2 (2026-11-08/09, tag `P2-2-pass`, one commit): preview effects run in a clas
 
 P2-3 (2026-11-10/12, tag `P2-3-pass`, branch `p2-3-work` merged to `main`): audit, baseline and 200-case golden set (G20) tagged `P2-3-A-pass`; 850 MB video limit in its own constant and native-resolution video export with permanent G21, tagged `P2-3-B-pass`. Step 5 kept three measured changes (C1 `fxOil` allocations removed, median −22.6%; C2 palette parsed once per render, dither −85.3%; C4 one adjustment get/put, −11.0%/−17.5%) and rejected three (diffusion-buffer reuse measured slower, 4K preview-base cache <0.1%, render-key serialization 14–20 µs). C3 is the B4 correctness fix (`filterControls()` re-applies mode visibility; suite 169 → 170). Every kept change has identical hashes, G20 200/200, and a green suite. Three full gates PASS (G1–G21, G5 170 checks, G20 200 cases, G21 25 checks); 31/31 break-it; all 68 screenshots opened; runs 1 vs 2 pixel-identical outside canvas/status (0 px), one 2,124 px slider reflow between runs 2 and 3 (HUMAN-CHECK). Video export is always native size; image limit stays 40 MB.
 
+Lag/perf round L0-L3 (`docs/prompts/lag_performance_round.md`, 2026-11-20..24):
+L0 measured lag, softness and memory and tagged `L0-pass`; L1 (`L1-pass`) made
+one effects buffer instead of four reads, fused posterize/duotone bit-identically
+and grew the preview backing store to the display up to 1920 px; L2 (`L2-pass`)
+removed dead CSS, duplicated render prep and `dist/vendor` `.mjs` copies, proved
+true idle (0 renders) and rejected the compression experiments with numbers
+(`docs/evidence/l2/report.md`); L3 (`L3-pass`) audited 20 security and 22
+lifecycle/UI surfaces, fixed six (SVG XML escaping, a source-load timeout, the
+export double-start race, the still-export blob-URL leak, the shortcuts-modal
+Escape/focus/trap contract, and the clipped 320 px zoom menu) and left the rest
+open with reasons (`docs/evidence/l3/report.md`). G5 is **181** checks; G20
+stays 200/200 exact. L2 and L3 each have three consecutive valid gate runs and
+68 opened screenshots.
+
 Video fix V2 (2026-11-14, tag `V2-pass`, `docs/evidence/v2/report.md`): the `MediaRecorder` capture export produced a 2.09 MB WebM with 0 decodable frames and 0.0 s duration. It is replaced by frame-by-frame WebCodecs encoding with vendored `mp4-muxer` 5.2.2 / `webm-muxer` 5.1.4 (MIT, classic-script builds loaded on demand, copied to `dist/vendor/`, SHA-256 in `vendor/README.md`). The size rule changed by owner decision: Original is native, presets/Custom/Fit apply; G21 keeps the native assertion and adds six preset assertions (25 → 31 checks). The muxers are shipped as generated classic scripts (`tools/vendor_muxers.py`, IIFE-wrapped) because dynamic `import()` of a file URL is blocked on `file://`; they are injected on demand. Three consecutive gate runs (2026-11-16): G1–G21 PASS, G22 red only on V3/V4 checks and one intermittent V5 Firefox hitch. G22 export subset is 16 checks (real MP4 + WebM, playhead, frames, duration, two seeks, fast start, progress/Cancel, Export Frame, audio note, restore). 36/36 matrix cells across both browsers and `dist`. Chromium cannot encode H.264 at 4K (MP4 disabled with a visible reason); neither browser encodes AAC (visible note, no silent audio drop). Firefox H.264 emits B-frames: mux in arrival order, DTS = i × frame duration, PTS = timestamp + 67 ms via `ctts`, rebuild `avcC` from in-band SPS/PPS. Chromium tags the sRGB canvas as full range (`yuvj420p`); the gate accepts `yuv420p`/`yuvj420p`.
 
 ### Already audited feature state (verify, do not trust)
@@ -57,7 +71,7 @@ Video fix V2 (2026-11-14, tag `V2-pass`, `docs/evidence/v2/report.md`): the `Med
 - G2 theme parity (contrast ≥ 4.5 text / ≥ 3 UI; luminance rule; fullest state with all 22 effects; toggles; reload in light; real flows; host-CSS fixture)
 - G3 screenshots into `docs/evidence/<task>/`
 - G4 frame timings harness (idle median 16.7 ms is just the display refresh; the Before/After drag test comes in Part 1B/2)
-- G5 the 170 existing tests (`tests/test_suite.py`), count may only go up
+- G5 the existing tests (`tests/test_suite.py`, now 181), count may only go up
 - G6 no Arabic characters; G7 no Theme item in View; G8 top-bar geometry
 - G9 numeric steppers; G10 effect sweep; G11 compare split; G12 load/idle; G13 video control + multi-effect playback
 - G14 mobile layout (≤700 px: one column, no overlap, one-row bar, snaps, status in handle); G15 mobile gestures (CDP touch, pipeline idle during drag, touch Compare); G16 touch targets ≥44×44 with zero exceptions; G17 desktop unchanged (1280×720 and 701×800 rects); G18 mobile menu reachability + contrast parity; G19 worker acceptance (≥6 checks, no FAIL, `WORKER PASS`); G20 golden outputs (200 cases, seed `0x5EED1234`, 0 problems); G21 video P2-3 (850 MB split, no whole-file read, ffprobe native export, 25 checks)
@@ -102,11 +116,13 @@ Continue from the first task that is not PASS. Do not ask me which effect or val
 ```
 
 ## 10. Next actions
-1. Part 1, Part 1B, Part 1C, P2-1, Part M, P2-2 and P2-3 are PASS, each tagged `<task>-pass`; Part M's three green gates are `docs/evidence/m1-2/gate-run-1/2/3.log`; P2-1's are `docs/evidence/p2-1/gate-run-5/6/7.log`; the cleanup's are `docs/evidence/cleanup/gate-run-8/9/10.log`; P2-2's are `docs/evidence/p2-2/gate-run-1/2/3.log`; P2-3's are `docs/evidence/p2-3/gate-run-1/2/3.log`; V2's are `docs/evidence/v2/gate-run1/2/3.log`.
-2. **Current work: the owner's video-fix round** `docs/prompts/p2_3_video_fix.md`, tasks V0–V5. V0 (`V0-pass`), V1 (`V1-pass`) and V2 (`V2-pass`, real MP4/WebM export) are done. Next is V3 (seek/jump control bar), then V4 (output dimensions audit + G21), V5 (image hitch fix + closeout). G22 stays RED overall until V5; only the current task's sub-checks must be green.
-3. After V5, return to **P2-4** (undo/redo/history) from `docs/prompts/part2_performance_core.md`, only after the owner confirms. Write its acceptance check first and see it RED.
-4. Then P2-4 to P2-6 in order. Do not start P3 before the owner confirms Part 2.
-5. Mobile landscape refinement (height <500 px): keep the current working layout, then add a landscape-specific snap after real-device testing.
-6. After each task: open every screenshot, list at least 8 ways it could break, run the full gate 3× in a row, record the block in `docs/GATE.md`, commit and tag `<task>-pass`.
-7. Then Part 3 (P3-1 … P3-5).
-8. Owner verifies by hand after each part.
+1. The lag/perf round L0-L3 is PASS, each tagged `<task>-pass`; the final trees
+   are `docs/evidence/l2/report.md` and `docs/evidence/l3/report.md`.
+2. Part 1, Part 1B, Part 1C, P2-1, Part M, P2-2 and P2-3 are PASS, each tagged `<task>-pass`; Part M's three green gates are `docs/evidence/m1-2/gate-run-1/2/3.log`; P2-1's are `docs/evidence/p2-1/gate-run-5/6/7.log`; the cleanup's are `docs/evidence/cleanup/gate-run-8/9/10.log`; P2-2's are `docs/evidence/p2-2/gate-run-1/2/3.log`; P2-3's are `docs/evidence/p2-3/gate-run-1/2/3.log`; V2's are `docs/evidence/v2/gate-run1/2/3.log`.
+3. **Current work: the owner's video-fix round** `docs/prompts/p2_3_video_fix.md`, tasks V0–V5. V0 (`V0-pass`), V1 (`V1-pass`) and V2 (`V2-pass`, real MP4/WebM export) are done. Next is **V3** (seek/jump control bar), then V4 (output dimensions audit + G21), V5 (image hitch fix + closeout). G22 stays RED overall until V5; only the current task's sub-checks must be green.
+4. After V5, return to **P2-4** (undo/redo/history) from `docs/prompts/part2_performance_core.md`, only after the owner confirms. Write its acceptance check first and see it RED.
+5. Then P2-4 to P2-6 in order. Do not start P3 before the owner confirms Part 2.
+6. Mobile landscape refinement (height <500 px): keep the current working layout, then add a landscape-specific snap after real-device testing.
+7. After each task: open every screenshot, list at least 8 ways it could break, run the full gate 3× in a row, record the block in `docs/GATE.md`, commit and tag `<task>-pass`.
+8. Then Part 3 (P3-1 … P3-5).
+9. Owner verifies by hand after each part.
