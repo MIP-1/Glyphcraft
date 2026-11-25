@@ -1,0 +1,1303 @@
+{
+  "ref": "docs/evidence/l2",
+  "cur": "/tmp/opencode/l3run1",
+  "files": 68,
+  "missing_in_ref": [],
+  "kinds": {
+    "canvas": 56,
+    "identical": 7,
+    "localized": 5
+  },
+  "rows": [
+    {
+      "file": "dark-1280-edit-menu.png",
+      "ref_sha": "ac720350c1e3bb7a",
+      "cur_sha": "9c77ace84f5e955a",
+      "size": "1280x900",
+      "kind": "canvas",
+      "diff_pixels": 46055,
+      "bbox": [
+        50,
+        2,
+        980,
+        775
+      ],
+      "bbox_wh": [
+        930,
+        773
+      ],
+      "area_pct": 3.9978,
+      "max_delta": 109
+    },
+    {
+      "file": "dark-1280-file-menu.png",
+      "ref_sha": "508b92ead258a578",
+      "cur_sha": "74f111f00f5ac2ff",
+      "size": "1280x900",
+      "kind": "canvas",
+      "diff_pixels": 46226,
+      "bbox": [
+        50,
+        2,
+        980,
+        775
+      ],
+      "bbox_wh": [
+        930,
+        773
+      ],
+      "area_pct": 4.0127,
+      "max_delta": 109
+    },
+    {
+      "file": "dark-1280-focus-theme.png",
+      "ref_sha": "9693af6bb47eca19",
+      "cur_sha": "c29c2946d2b5f27e",
+      "size": "1280x900",
+      "kind": "canvas",
+      "diff_pixels": 46226,
+      "bbox": [
+        50,
+        2,
+        980,
+        775
+      ],
+      "bbox_wh": [
+        930,
+        773
+      ],
+      "area_pct": 4.0127,
+      "max_delta": 109
+    },
+    {
+      "file": "dark-1280-fullest-effects.png",
+      "ref_sha": "9cc85d89928c6ab6",
+      "cur_sha": "edf3bc829d6e60e7",
+      "size": "1280x900",
+      "kind": "canvas",
+      "diff_pixels": 46226,
+      "bbox": [
+        50,
+        2,
+        980,
+        775
+      ],
+      "bbox_wh": [
+        930,
+        773
+      ],
+      "area_pct": 4.0127,
+      "max_delta": 109
+    },
+    {
+      "file": "dark-1280-fullest-top.png",
+      "ref_sha": "bd88aeac3a73a0dc",
+      "cur_sha": "16a426f22efeb9ee",
+      "size": "1280x900",
+      "kind": "canvas",
+      "diff_pixels": 46226,
+      "bbox": [
+        50,
+        2,
+        980,
+        775
+      ],
+      "bbox_wh": [
+        930,
+        773
+      ],
+      "area_pct": 4.0127,
+      "max_delta": 109
+    },
+    {
+      "file": "dark-1280-hover-preset.png",
+      "ref_sha": "ebb08eec9f37416d",
+      "cur_sha": "a21c48643b3ae260",
+      "size": "1280x900",
+      "kind": "canvas",
+      "diff_pixels": 46218,
+      "bbox": [
+        50,
+        19,
+        955,
+        775
+      ],
+      "bbox_wh": [
+        905,
+        756
+      ],
+      "area_pct": 4.012,
+      "max_delta": 109
+    },
+    {
+      "file": "dark-1280-hover-primary.png",
+      "ref_sha": "325a65d95d445a6e",
+      "cur_sha": "361710d68ce34ea0",
+      "size": "1280x900",
+      "kind": "canvas",
+      "diff_pixels": 46218,
+      "bbox": [
+        50,
+        19,
+        955,
+        775
+      ],
+      "bbox_wh": [
+        905,
+        756
+      ],
+      "area_pct": 4.012,
+      "max_delta": 109
+    },
+    {
+      "file": "dark-1280-hover-theme-tooltip.png",
+      "ref_sha": "6b93000247006e72",
+      "cur_sha": "b0334871ab2bb929",
+      "size": "1280x900",
+      "kind": "canvas",
+      "diff_pixels": 46226,
+      "bbox": [
+        50,
+        2,
+        980,
+        775
+      ],
+      "bbox_wh": [
+        930,
+        773
+      ],
+      "area_pct": 4.0127,
+      "max_delta": 109
+    },
+    {
+      "file": "dark-1280-select-focus.png",
+      "ref_sha": "35be986a7be4a2f7",
+      "cur_sha": "18d1ba01d5e6d3e5",
+      "size": "1280x900",
+      "kind": "canvas",
+      "diff_pixels": 46226,
+      "bbox": [
+        50,
+        2,
+        980,
+        775
+      ],
+      "bbox_wh": [
+        930,
+        773
+      ],
+      "area_pct": 4.0127,
+      "max_delta": 109
+    },
+    {
+      "file": "dark-1280-size-picker.png",
+      "ref_sha": "d188d1e095a51330",
+      "cur_sha": "d2155a43d07d1e25",
+      "size": "1280x900",
+      "kind": "canvas",
+      "diff_pixels": 46222,
+      "bbox": [
+        50,
+        2,
+        955,
+        775
+      ],
+      "bbox_wh": [
+        905,
+        773
+      ],
+      "area_pct": 4.0123,
+      "max_delta": 109
+    },
+    {
+      "file": "dark-1280-view-menu.png",
+      "ref_sha": "3230f6720e50bd92",
+      "cur_sha": "71a2d1c8aa4af7f7",
+      "size": "1280x900",
+      "kind": "canvas",
+      "diff_pixels": 43111,
+      "bbox": [
+        50,
+        2,
+        980,
+        775
+      ],
+      "bbox_wh": [
+        930,
+        773
+      ],
+      "area_pct": 3.7423,
+      "max_delta": 109
+    },
+    {
+      "file": "dark-1280-zoom-menu.png",
+      "ref_sha": "7a1d610ac9c4e752",
+      "cur_sha": "f415eee40df4e39d",
+      "size": "1280x900",
+      "kind": "canvas",
+      "diff_pixels": 46223,
+      "bbox": [
+        50,
+        2,
+        980,
+        775
+      ],
+      "bbox_wh": [
+        930,
+        773
+      ],
+      "area_pct": 4.0124,
+      "max_delta": 109
+    },
+    {
+      "file": "dark-360-focus-theme.png",
+      "ref_sha": "bb87d14441ceeab0",
+      "cur_sha": "193106aea361c95f",
+      "size": "360x740",
+      "kind": "canvas",
+      "diff_pixels": 7058,
+      "bbox": [
+        10,
+        119,
+        349,
+        452
+      ],
+      "bbox_wh": [
+        339,
+        333
+      ],
+      "area_pct": 2.6494,
+      "max_delta": 117
+    },
+    {
+      "file": "dark-360-fullest-effects.png",
+      "ref_sha": "2c535651eb647631",
+      "cur_sha": "439635f28647f4eb",
+      "size": "360x740",
+      "kind": "canvas",
+      "diff_pixels": 7064,
+      "bbox": [
+        10,
+        5,
+        349,
+        433
+      ],
+      "bbox_wh": [
+        339,
+        428
+      ],
+      "area_pct": 2.6517,
+      "max_delta": 117
+    },
+    {
+      "file": "dark-360-fullest-top.png",
+      "ref_sha": "09b56c17dbedd081",
+      "cur_sha": "f2bcab8b11f9961a",
+      "size": "360x740",
+      "kind": "canvas",
+      "diff_pixels": 7063,
+      "bbox": [
+        10,
+        5,
+        349,
+        433
+      ],
+      "bbox_wh": [
+        339,
+        428
+      ],
+      "area_pct": 2.6513,
+      "max_delta": 117
+    },
+    {
+      "file": "dark-360-hover-preset.png",
+      "ref_sha": "a92e38f3e638ff1c",
+      "cur_sha": "fb95294a44bb988b",
+      "size": "360x740",
+      "kind": "canvas",
+      "diff_pixels": 7058,
+      "bbox": [
+        10,
+        119,
+        349,
+        452
+      ],
+      "bbox_wh": [
+        339,
+        333
+      ],
+      "area_pct": 2.6494,
+      "max_delta": 117
+    },
+    {
+      "file": "dark-360-hover-primary.png",
+      "ref_sha": "9b415e64eb6b9bcf",
+      "cur_sha": "5f4d07ff413b80b2",
+      "size": "360x740",
+      "kind": "canvas",
+      "diff_pixels": 7056,
+      "bbox": [
+        10,
+        119,
+        349,
+        433
+      ],
+      "bbox_wh": [
+        339,
+        314
+      ],
+      "area_pct": 2.6486,
+      "max_delta": 117
+    },
+    {
+      "file": "dark-360-hover-theme-tooltip.png",
+      "ref_sha": "c4121607ce98c2d6",
+      "cur_sha": "8380652f4887c749",
+      "size": "360x740",
+      "kind": "canvas",
+      "diff_pixels": 7058,
+      "bbox": [
+        10,
+        119,
+        349,
+        452
+      ],
+      "bbox_wh": [
+        339,
+        333
+      ],
+      "area_pct": 2.6494,
+      "max_delta": 117
+    },
+    {
+      "file": "dark-360-mobile-menu.png",
+      "ref_sha": "713fbceffdc5f2ef",
+      "cur_sha": "713fbceffdc5f2ef",
+      "size": "360x740",
+      "kind": "identical",
+      "diff_pixels": 0,
+      "bbox": null,
+      "max_delta": 0
+    },
+    {
+      "file": "dark-360-select-focus.png",
+      "ref_sha": "ad78e2df164a9725",
+      "cur_sha": "42c29a2c290edfcc",
+      "size": "360x740",
+      "kind": "canvas",
+      "diff_pixels": 7071,
+      "bbox": [
+        10,
+        119,
+        349,
+        681
+      ],
+      "bbox_wh": [
+        339,
+        562
+      ],
+      "area_pct": 2.6543,
+      "max_delta": 117
+    },
+    {
+      "file": "dark-360-size-picker.png",
+      "ref_sha": "7b75ce476c07720c",
+      "cur_sha": "5e7f3a2d44f03cfc",
+      "size": "360x740",
+      "kind": "canvas",
+      "diff_pixels": 7056,
+      "bbox": [
+        10,
+        119,
+        349,
+        433
+      ],
+      "bbox_wh": [
+        339,
+        314
+      ],
+      "area_pct": 2.6486,
+      "max_delta": 117
+    },
+    {
+      "file": "dark-360-zoom-menu.png",
+      "ref_sha": "4d758a5dbd5a0e44",
+      "cur_sha": "c715419e4914c53b",
+      "size": "360x740",
+      "kind": "canvas",
+      "diff_pixels": 129222,
+      "bbox": [
+        0,
+        35,
+        360,
+        464
+      ],
+      "bbox_wh": [
+        360,
+        429
+      ],
+      "area_pct": 48.5068,
+      "max_delta": 237
+    },
+    {
+      "file": "light-1280-edit-menu.png",
+      "ref_sha": "c81133c2a9a07da1",
+      "cur_sha": "b60d1dc8da22dfa9",
+      "size": "1280x900",
+      "kind": "canvas",
+      "diff_pixels": 47705,
+      "bbox": [
+        40,
+        0,
+        955,
+        775
+      ],
+      "bbox_wh": [
+        915,
+        775
+      ],
+      "area_pct": 4.1411,
+      "max_delta": 162
+    },
+    {
+      "file": "light-1280-file-menu.png",
+      "ref_sha": "25db1340f1560b24",
+      "cur_sha": "fc4b9b0a91c84c00",
+      "size": "1280x900",
+      "kind": "canvas",
+      "diff_pixels": 47774,
+      "bbox": [
+        40,
+        0,
+        955,
+        775
+      ],
+      "bbox_wh": [
+        915,
+        775
+      ],
+      "area_pct": 4.147,
+      "max_delta": 162
+    },
+    {
+      "file": "light-1280-focus-theme.png",
+      "ref_sha": "7b3c2fa2e1193ccc",
+      "cur_sha": "6d1ce4ea8b9d185a",
+      "size": "1280x900",
+      "kind": "canvas",
+      "diff_pixels": 47774,
+      "bbox": [
+        40,
+        0,
+        955,
+        775
+      ],
+      "bbox_wh": [
+        915,
+        775
+      ],
+      "area_pct": 4.147,
+      "max_delta": 162
+    },
+    {
+      "file": "light-1280-fullest-effects.png",
+      "ref_sha": "c86db5139bc1f9a5",
+      "cur_sha": "de701bd47df9ef88",
+      "size": "1280x900",
+      "kind": "canvas",
+      "diff_pixels": 47774,
+      "bbox": [
+        40,
+        0,
+        955,
+        775
+      ],
+      "bbox_wh": [
+        915,
+        775
+      ],
+      "area_pct": 4.147,
+      "max_delta": 162
+    },
+    {
+      "file": "light-1280-fullest-top.png",
+      "ref_sha": "4ab36fd92f2f72fc",
+      "cur_sha": "009bce28dc990f76",
+      "size": "1280x900",
+      "kind": "canvas",
+      "diff_pixels": 47774,
+      "bbox": [
+        40,
+        0,
+        955,
+        775
+      ],
+      "bbox_wh": [
+        915,
+        775
+      ],
+      "area_pct": 4.147,
+      "max_delta": 162
+    },
+    {
+      "file": "light-1280-host-dark-T-light.png",
+      "ref_sha": "68e9cbbb33a210c7",
+      "cur_sha": "62a5932813e45798",
+      "size": "1280x900",
+      "kind": "canvas",
+      "diff_pixels": 105361,
+      "bbox": [
+        41,
+        0,
+        979,
+        775
+      ],
+      "bbox_wh": [
+        938,
+        775
+      ],
+      "area_pct": 9.1459,
+      "max_delta": 237
+    },
+    {
+      "file": "light-1280-host-dark-icon.png",
+      "ref_sha": "353a0acedce4bc0b",
+      "cur_sha": "ca4d7ca28d49acb8",
+      "size": "1280x900",
+      "kind": "canvas",
+      "diff_pixels": 105380,
+      "bbox": [
+        41,
+        0,
+        1168,
+        775
+      ],
+      "bbox_wh": [
+        1127,
+        775
+      ],
+      "area_pct": 9.1476,
+      "max_delta": 237
+    },
+    {
+      "file": "light-1280-host-dark-reload-light.png",
+      "ref_sha": "0d9501fdf48ec2f5",
+      "cur_sha": "0d9501fdf48ec2f5",
+      "size": "1280x900",
+      "kind": "identical",
+      "diff_pixels": 0,
+      "bbox": null,
+      "max_delta": 0
+    },
+    {
+      "file": "light-1280-host-os-light-os-light.png",
+      "ref_sha": "62e8341ac41e4048",
+      "cur_sha": "62bc96916d7ee287",
+      "size": "1280x900",
+      "kind": "canvas",
+      "diff_pixels": 85442,
+      "bbox": [
+        40,
+        0,
+        1268,
+        775
+      ],
+      "bbox_wh": [
+        1228,
+        775
+      ],
+      "area_pct": 7.4168,
+      "max_delta": 237
+    },
+    {
+      "file": "light-1280-hover-preset.png",
+      "ref_sha": "f7428b660e21e880",
+      "cur_sha": "c5fc0046657ad636",
+      "size": "1280x900",
+      "kind": "canvas",
+      "diff_pixels": 47774,
+      "bbox": [
+        40,
+        0,
+        955,
+        775
+      ],
+      "bbox_wh": [
+        915,
+        775
+      ],
+      "area_pct": 4.147,
+      "max_delta": 162
+    },
+    {
+      "file": "light-1280-hover-primary.png",
+      "ref_sha": "6dcb9e44ea6b10ae",
+      "cur_sha": "28b2fdbe5f3966a4",
+      "size": "1280x900",
+      "kind": "canvas",
+      "diff_pixels": 47776,
+      "bbox": [
+        40,
+        0,
+        1268,
+        775
+      ],
+      "bbox_wh": [
+        1228,
+        775
+      ],
+      "area_pct": 4.1472,
+      "max_delta": 162
+    },
+    {
+      "file": "light-1280-hover-theme-tooltip.png",
+      "ref_sha": "2c52d02cb6d6379d",
+      "cur_sha": "dc2a56f995a7b650",
+      "size": "1280x900",
+      "kind": "canvas",
+      "diff_pixels": 47774,
+      "bbox": [
+        40,
+        0,
+        955,
+        775
+      ],
+      "bbox_wh": [
+        915,
+        775
+      ],
+      "area_pct": 4.147,
+      "max_delta": 162
+    },
+    {
+      "file": "light-1280-real-clean-T-light.png",
+      "ref_sha": "ac27db12d3ba875c",
+      "cur_sha": "b16597992cead7e8",
+      "size": "1280x900",
+      "kind": "canvas",
+      "diff_pixels": 104717,
+      "bbox": [
+        40,
+        19,
+        955,
+        775
+      ],
+      "bbox_wh": [
+        915,
+        756
+      ],
+      "area_pct": 9.09,
+      "max_delta": 237
+    },
+    {
+      "file": "light-1280-real-clean-icon.png",
+      "ref_sha": "05178f4fb6ed41b9",
+      "cur_sha": "049e42022bb9da35",
+      "size": "1280x900",
+      "kind": "canvas",
+      "diff_pixels": 104717,
+      "bbox": [
+        40,
+        19,
+        955,
+        775
+      ],
+      "bbox_wh": [
+        915,
+        756
+      ],
+      "area_pct": 9.09,
+      "max_delta": 237
+    },
+    {
+      "file": "light-1280-real-clean-reload-light.png",
+      "ref_sha": "cd8e8c4c2ad45c17",
+      "cur_sha": "cd8e8c4c2ad45c17",
+      "size": "1280x900",
+      "kind": "identical",
+      "diff_pixels": 0,
+      "bbox": null,
+      "max_delta": 0
+    },
+    {
+      "file": "light-1280-select-focus.png",
+      "ref_sha": "b54d630835fd7f13",
+      "cur_sha": "9d54a4b50e3e73a4",
+      "size": "1280x900",
+      "kind": "canvas",
+      "diff_pixels": 47774,
+      "bbox": [
+        40,
+        0,
+        955,
+        775
+      ],
+      "bbox_wh": [
+        915,
+        775
+      ],
+      "area_pct": 4.147,
+      "max_delta": 162
+    },
+    {
+      "file": "light-1280-size-picker.png",
+      "ref_sha": "47385d4e06bbe80f",
+      "cur_sha": "5f7cb2990d8af735",
+      "size": "1280x900",
+      "kind": "canvas",
+      "diff_pixels": 47774,
+      "bbox": [
+        40,
+        0,
+        955,
+        775
+      ],
+      "bbox_wh": [
+        915,
+        775
+      ],
+      "area_pct": 4.147,
+      "max_delta": 162
+    },
+    {
+      "file": "light-1280-view-menu.png",
+      "ref_sha": "71be4118de03cbe0",
+      "cur_sha": "979d35fedc05b4de",
+      "size": "1280x900",
+      "kind": "canvas",
+      "diff_pixels": 44486,
+      "bbox": [
+        40,
+        0,
+        995,
+        833
+      ],
+      "bbox_wh": [
+        955,
+        833
+      ],
+      "area_pct": 3.8616,
+      "max_delta": 162
+    },
+    {
+      "file": "light-1280-zoom-menu.png",
+      "ref_sha": "5da84ab2e49746aa",
+      "cur_sha": "3eab917fa6ce63a9",
+      "size": "1280x900",
+      "kind": "canvas",
+      "diff_pixels": 47770,
+      "bbox": [
+        40,
+        0,
+        955,
+        775
+      ],
+      "bbox_wh": [
+        915,
+        775
+      ],
+      "area_pct": 4.1467,
+      "max_delta": 162
+    },
+    {
+      "file": "light-360-focus-theme.png",
+      "ref_sha": "8a6b9971e0614faf",
+      "cur_sha": "8244f9d47104e289",
+      "size": "360x740",
+      "kind": "canvas",
+      "diff_pixels": 7563,
+      "bbox": [
+        14,
+        119,
+        349,
+        433
+      ],
+      "bbox_wh": [
+        335,
+        314
+      ],
+      "area_pct": 2.839,
+      "max_delta": 154
+    },
+    {
+      "file": "light-360-fullest-effects.png",
+      "ref_sha": "13f6a3ae3ae0c3c2",
+      "cur_sha": "0a68e6550426daa9",
+      "size": "360x740",
+      "kind": "canvas",
+      "diff_pixels": 7563,
+      "bbox": [
+        14,
+        119,
+        349,
+        433
+      ],
+      "bbox_wh": [
+        335,
+        314
+      ],
+      "area_pct": 2.839,
+      "max_delta": 154
+    },
+    {
+      "file": "light-360-fullest-top.png",
+      "ref_sha": "3096000cce943345",
+      "cur_sha": "63a90f9a56818834",
+      "size": "360x740",
+      "kind": "canvas",
+      "diff_pixels": 7563,
+      "bbox": [
+        14,
+        119,
+        349,
+        433
+      ],
+      "bbox_wh": [
+        335,
+        314
+      ],
+      "area_pct": 2.839,
+      "max_delta": 154
+    },
+    {
+      "file": "light-360-host-dark-T-light.png",
+      "ref_sha": "2fe4d489d517aa55",
+      "cur_sha": "8aeffbbe68be3c85",
+      "size": "360x740",
+      "kind": "canvas",
+      "diff_pixels": 13358,
+      "bbox": [
+        11,
+        118,
+        349,
+        433
+      ],
+      "bbox_wh": [
+        338,
+        315
+      ],
+      "area_pct": 5.0143,
+      "max_delta": 234
+    },
+    {
+      "file": "light-360-host-dark-icon.png",
+      "ref_sha": "c400f42864346440",
+      "cur_sha": "18544896cc6d1885",
+      "size": "360x740",
+      "kind": "canvas",
+      "diff_pixels": 13358,
+      "bbox": [
+        11,
+        118,
+        349,
+        433
+      ],
+      "bbox_wh": [
+        338,
+        315
+      ],
+      "area_pct": 5.0143,
+      "max_delta": 234
+    },
+    {
+      "file": "light-360-host-dark-reload-light.png",
+      "ref_sha": "9d75c17502fbdf7e",
+      "cur_sha": "9d75c17502fbdf7e",
+      "size": "360x740",
+      "kind": "identical",
+      "diff_pixels": 0,
+      "bbox": null,
+      "max_delta": 0
+    },
+    {
+      "file": "light-360-host-os-light-os-light.png",
+      "ref_sha": "3f7814b90aef1ce8",
+      "cur_sha": "43f63bb1ae9f3759",
+      "size": "360x740",
+      "kind": "canvas",
+      "diff_pixels": 12768,
+      "bbox": [
+        11,
+        118,
+        349,
+        433
+      ],
+      "bbox_wh": [
+        338,
+        315
+      ],
+      "area_pct": 4.7928,
+      "max_delta": 236
+    },
+    {
+      "file": "light-360-hover-preset.png",
+      "ref_sha": "54b825e91316d474",
+      "cur_sha": "945d879c68a90c41",
+      "size": "360x740",
+      "kind": "canvas",
+      "diff_pixels": 7563,
+      "bbox": [
+        14,
+        119,
+        349,
+        433
+      ],
+      "bbox_wh": [
+        335,
+        314
+      ],
+      "area_pct": 2.839,
+      "max_delta": 154
+    },
+    {
+      "file": "light-360-hover-primary.png",
+      "ref_sha": "3f56644ef6d48570",
+      "cur_sha": "bc5756ddf469fbca",
+      "size": "360x740",
+      "kind": "canvas",
+      "diff_pixels": 7563,
+      "bbox": [
+        14,
+        119,
+        349,
+        433
+      ],
+      "bbox_wh": [
+        335,
+        314
+      ],
+      "area_pct": 2.839,
+      "max_delta": 154
+    },
+    {
+      "file": "light-360-hover-theme-tooltip.png",
+      "ref_sha": "84e8dfd121ec9e51",
+      "cur_sha": "1dfff6992cde945e",
+      "size": "360x740",
+      "kind": "canvas",
+      "diff_pixels": 7566,
+      "bbox": [
+        14,
+        7,
+        349,
+        433
+      ],
+      "bbox_wh": [
+        335,
+        426
+      ],
+      "area_pct": 2.8401,
+      "max_delta": 154
+    },
+    {
+      "file": "light-360-mobile-menu.png",
+      "ref_sha": "a79393ddc8b98a66",
+      "cur_sha": "a79393ddc8b98a66",
+      "size": "360x740",
+      "kind": "identical",
+      "diff_pixels": 0,
+      "bbox": null,
+      "max_delta": 0
+    },
+    {
+      "file": "light-360-real-clean-T-light.png",
+      "ref_sha": "3c007e3cc0475204",
+      "cur_sha": "8f0e3ade811ac318",
+      "size": "360x740",
+      "kind": "canvas",
+      "diff_pixels": 12625,
+      "bbox": [
+        11,
+        118,
+        349,
+        433
+      ],
+      "bbox_wh": [
+        338,
+        315
+      ],
+      "area_pct": 4.7391,
+      "max_delta": 236
+    },
+    {
+      "file": "light-360-real-clean-icon.png",
+      "ref_sha": "e07c8373c4d1e6c4",
+      "cur_sha": "cf878a0d10f9bc94",
+      "size": "360x740",
+      "kind": "canvas",
+      "diff_pixels": 12625,
+      "bbox": [
+        11,
+        118,
+        349,
+        433
+      ],
+      "bbox_wh": [
+        338,
+        315
+      ],
+      "area_pct": 4.7391,
+      "max_delta": 236
+    },
+    {
+      "file": "light-360-real-clean-reload-light.png",
+      "ref_sha": "0df7706820abf878",
+      "cur_sha": "0df7706820abf878",
+      "size": "360x740",
+      "kind": "identical",
+      "diff_pixels": 0,
+      "bbox": null,
+      "max_delta": 0
+    },
+    {
+      "file": "light-360-select-focus.png",
+      "ref_sha": "7cb2bcc0ed2e9432",
+      "cur_sha": "35813f05fe7eb72b",
+      "size": "360x740",
+      "kind": "canvas",
+      "diff_pixels": 7563,
+      "bbox": [
+        14,
+        119,
+        349,
+        433
+      ],
+      "bbox_wh": [
+        335,
+        314
+      ],
+      "area_pct": 2.839,
+      "max_delta": 154
+    },
+    {
+      "file": "light-360-size-picker.png",
+      "ref_sha": "56ac68b6641aabcb",
+      "cur_sha": "32d917a35ddaed46",
+      "size": "360x740",
+      "kind": "canvas",
+      "diff_pixels": 7563,
+      "bbox": [
+        14,
+        119,
+        349,
+        433
+      ],
+      "bbox_wh": [
+        335,
+        314
+      ],
+      "area_pct": 2.839,
+      "max_delta": 154
+    },
+    {
+      "file": "light-360-zoom-menu.png",
+      "ref_sha": "728b5a73d4b6cc64",
+      "cur_sha": "a81e8229e510c9e4",
+      "size": "360x740",
+      "kind": "canvas",
+      "diff_pixels": 124392,
+      "bbox": [
+        0,
+        40,
+        356,
+        459
+      ],
+      "bbox_wh": [
+        356,
+        419
+      ],
+      "area_pct": 46.6937,
+      "max_delta": 231
+    },
+    {
+      "file": "m1-g14-dark-360x680-half.png",
+      "ref_sha": "7deda8b0c11c23b7",
+      "cur_sha": "b5ce11854240c878",
+      "size": "720x1360",
+      "kind": "canvas",
+      "diff_pixels": 145571,
+      "bbox": [
+        22,
+        204,
+        697,
+        801
+      ],
+      "bbox_wh": [
+        675,
+        597
+      ],
+      "area_pct": 14.8663,
+      "max_delta": 117
+    },
+    {
+      "file": "m1-g14-dark-360x680-peek.png",
+      "ref_sha": "44ed92bd0e6202f1",
+      "cur_sha": "e51ffa8776c482e8",
+      "size": "720x1360",
+      "kind": "canvas",
+      "diff_pixels": 145575,
+      "bbox": [
+        22,
+        405,
+        697,
+        1203
+      ],
+      "bbox_wh": [
+        675,
+        798
+      ],
+      "area_pct": 14.8667,
+      "max_delta": 117
+    },
+    {
+      "file": "m1-g14-dark-412x800-half.png",
+      "ref_sha": "1f56a682e656f45a",
+      "cur_sha": "1f56a682e656f45a",
+      "size": "824x1600",
+      "kind": "identical",
+      "diff_pixels": 0,
+      "bbox": null,
+      "max_delta": 0
+    },
+    {
+      "file": "m1-g14-dark-640x360-half.png",
+      "ref_sha": "18dc20b2056bd2b3",
+      "cur_sha": "8348ba9e73317290",
+      "size": "1280x720",
+      "kind": "localized",
+      "diff_pixels": 606,
+      "bbox": [
+        357,
+        431,
+        424,
+        449
+      ],
+      "bbox_wh": [
+        67,
+        18
+      ],
+      "area_pct": 0.0658,
+      "max_delta": 117
+    },
+    {
+      "file": "m1-g14-dark-640x360-peek.png",
+      "ref_sha": "c8a9f5552234adbb",
+      "cur_sha": "dbf6000e21eab19a",
+      "size": "1280x720",
+      "kind": "localized",
+      "diff_pixels": 606,
+      "bbox": [
+        357,
+        545,
+        424,
+        563
+      ],
+      "bbox_wh": [
+        67,
+        18
+      ],
+      "area_pct": 0.0658,
+      "max_delta": 117
+    },
+    {
+      "file": "m1-g14-light-320x568-half.png",
+      "ref_sha": "0eed93c7fd9c0847",
+      "cur_sha": "cbdd39c04ab22cc5",
+      "size": "640x1136",
+      "kind": "localized",
+      "diff_pixels": 224,
+      "bbox": [
+        357,
+        659,
+        382,
+        677
+      ],
+      "bbox_wh": [
+        25,
+        18
+      ],
+      "area_pct": 0.0308,
+      "max_delta": 162
+    },
+    {
+      "file": "m1-g14-light-320x568-peek.png",
+      "ref_sha": "0d153241e4b7fcef",
+      "cur_sha": "b04ababc47e86f96",
+      "size": "640x1136",
+      "kind": "localized",
+      "diff_pixels": 224,
+      "bbox": [
+        357,
+        961,
+        382,
+        979
+      ],
+      "bbox_wh": [
+        25,
+        18
+      ],
+      "area_pct": 0.0308,
+      "max_delta": 162
+    },
+    {
+      "file": "m1-g14-light-390x750-half.png",
+      "ref_sha": "2545d518e68e4bec",
+      "cur_sha": "2c57e41a55efbc91",
+      "size": "780x1500",
+      "kind": "canvas",
+      "diff_pixels": 170809,
+      "bbox": [
+        23,
+        223,
+        755,
+        877
+      ],
+      "bbox_wh": [
+        732,
+        654
+      ],
+      "area_pct": 14.5991,
+      "max_delta": 162
+    },
+    {
+      "file": "m1-g14-light-390x750-peek.png",
+      "ref_sha": "e0cff6b5ae514ded",
+      "cur_sha": "4543921ef93d3d81",
+      "size": "780x1500",
+      "kind": "canvas",
+      "diff_pixels": 170809,
+      "bbox": [
+        23,
+        456,
+        755,
+        1343
+      ],
+      "bbox_wh": [
+        732,
+        887
+      ],
+      "area_pct": 14.5991,
+      "max_delta": 162
+    },
+    {
+      "file": "m1-g14-light-740x360-half.png",
+      "ref_sha": "7239a07fc7196678",
+      "cur_sha": "08e26ebd2f90507e",
+      "size": "1480x720",
+      "kind": "localized",
+      "diff_pixels": 2555,
+      "bbox": [
+        1224,
+        88,
+        1427,
+        184
+      ],
+      "bbox_wh": [
+        203,
+        96
+      ],
+      "area_pct": 0.2398,
+      "max_delta": 162
+    }
+  ]
+}
