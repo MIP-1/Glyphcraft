@@ -1,3 +1,5 @@
 attempt-1124-1059 invalid:load-abort (15 min)
 attempt-1124-1132 invalid:load-abort (48 min)
 attempt-1124-1229 invalid:load-abort (25 min)
+gate-run1.log valid (51 min, load 12.70)
+gate-run2.log valid (45 min, load 2.92)
