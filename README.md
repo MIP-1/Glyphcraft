@@ -32,7 +32,7 @@ allocations and cut the published build. The final L2 set is three consecutive
 full-gate runs on 23 November (`gate-run1..3.log`, 51/46/45 min, load
 3.51/3.21/2.34, identical runtime manifest `1678dc048d7e3d80`): G1–G21 PASS,
 G23 16/16 in all three, G22 red only on the eight known V3/V4 rows, G20
-200/200 exact, G5 174 checks. L3 (`L3-pass`) then fixed six audit findings
+200/200 exact, G5 174 checks. L3 (`ee0189e`, tag `L3-pass`) then fixed six audit findings
 (SVG XML escape, 30 s source-load timeout, export busy claim before the first
 await, leaked still-export blob URL, modal Escape/focus/Tab trap, 320 px zoom
 menu) and cut the build again: G5 181 checks, three consecutive gate runs on
@@ -306,15 +306,17 @@ and raw data are in `docs/evidence/p2-3/perf-log.md`.
 
 **Next steps**
 
-1. L3 is PASS; the lag and performance round is finished at L3 (no V3–V5 work
-   belongs to it).
-2. V2 is PASS. Next: V3 video control bar, V4 Output Size controls enabled for
-   video, V5 image hitches and closeout.
-3. Owner hand-check: fresh reload in both themes, one real video over 100 MB,
-   one phone; and the L1 items under HUMAN-CHECK below.
-4. After V5: P2-4 undo/redo/history, then P2-5 before/after finish and P2-6
-   presets. Do not start P2-4 in this pass.
-5. Mobile landscape refinement (height <500 px): the sheet and controls work
+The lag and performance round is finished at L3; these are the next tasks in
+the video-fix round and later.
+
+1. **V3 video control bar**: seek bar plus jump buttons with 44 px targets.
+2. **V4 Output Size controls**: enabled for video, with the G21 checks.
+3. **V5 image hitches and closeout**.
+4. **P2-4 undo/redo/history**, then P2-5 before/after finish and P2-6 presets.
+   Do not start P2-4 before V5.
+5. Owner hand-check: fresh reload in both themes, one real video over 100 MB,
+   one phone; and the L1/L3 items under HUMAN-CHECK below.
+6. Mobile landscape refinement (height <500 px): the sheet and controls work
    today, but add a landscape-specific snap once real-device testing is available.
 
 **HUMAN-CHECK**
