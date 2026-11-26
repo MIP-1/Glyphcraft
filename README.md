@@ -10,7 +10,7 @@ CSS and four classic scripts loaded in order (`engine.js` → `effects.js` →
 the browser supports it. Git keeps the readable sources; `npm run build`
 writes an optional minified `dist/` for publishing.
 
-## Status — 2026-11-23
+## Status — 2026-11-25
 
 **Current status:** the owner's video-fix round is **in progress** on `main`.
 V0 (`V0-pass`) reproduced the real video defects and registered G22; V1
@@ -23,7 +23,8 @@ and tagged `P2-3-pass`; P2-4 is still **NOT STARTED** and is not part of this
 pass.
 
 The lag and performance round (`docs/prompts/lag_performance_round.md`) is at
-**L2 PASS**: L0 measured the lag, the soft preview and the memory floor
+**L3 PASS**, which is the end of that round: L0 measured the lag, the soft
+preview and the memory floor
 (`L0-pass`); L1 (`L1-pass`, `6dd7aa1`) replaced four effect reads with one
 buffer, fused posterize/duotone bit-identically, and made the preview backing
 store follow the display up to 1920 px; L2 (`L2-pass`) removed dead code and
@@ -31,7 +32,13 @@ allocations and cut the published build. The final L2 set is three consecutive
 full-gate runs on 23 November (`gate-run1..3.log`, 51/46/45 min, load
 3.51/3.21/2.34, identical runtime manifest `1678dc048d7e3d80`): G1–G21 PASS,
 G23 16/16 in all three, G22 red only on the eight known V3/V4 rows, G20
-200/200 exact, G5 174 checks. L2's own measurements: source 442,738 → 441,162
+200/200 exact, G5 174 checks. L3 (`L3-pass`) then fixed six audit findings
+(SVG XML escape, 30 s source-load timeout, export busy claim before the first
+await, leaked still-export blob URL, modal Escape/focus/Tab trap, 320 px zoom
+menu) and cut the build again: G5 181 checks, three consecutive gate runs on
+25 November (47/47/47 min, identical manifest `77db52c1245f9166`), G1–G21 PASS,
+G23 16/16, G20 200/200 exact, G22 only the known V3/V4 rows plus one known V5
+Firefox 4K-drag row in run 1. L2's own measurements: source 442,738 → 441,162
 B (gzip 95,856 → 95,710), published `dist/` 623,028 → 487,798 B in 15 files
 instead of 17 (gzip all 187,391 → 161,298), zero renders when idle (10 s, 60 s,
 paused, background), flat 11.2 MB heap, 720p light stack 70.6 → 44.1 ms and
@@ -62,6 +69,7 @@ paused, background), flat 11.2 MB heap, 720p light stack 70.6 → 44.1 ms and
 | Lag/perf L0 measure lag, softness, memory | PASS | tag `L0-pass`, `docs/evidence/l0/report.md` |
 | Lag/perf L1 one buffer + sharp preview | PASS | tag `L1-pass`, `docs/evidence/l1/report.md` |
 | Lag/perf L2 dead code, allocations, idle, build | PASS | tag `L2-pass`, `docs/evidence/l2/report.md` |
+| Lag/perf L3 audit fixes, SVG, modal, zoom menu | PASS | tag `L3-pass`, `docs/evidence/l3/report.md` |
 | Video fix V3–V5 | IN PROGRESS | control bar, output sizes, hitches |
 | P2-4 undo / redo / history | NOT STARTED | history exists but is unfinished |
 | P2-5 before/after finish | NOT STARTED | |
@@ -227,7 +235,29 @@ and raw data are in `docs/evidence/p2-3/perf-log.md`.
   36 cells.
 - Full evidence and decisions: `docs/GATE.md` P2-3 and P2-3 video fix V2.
 
-**L2 — done in this step**
+**L3 — done in this step**
+
+- Six audit findings reproduced as failing tests before the fix: SVG export now
+  XML-escapes the charset char and colours (the old map was a no-op); a source
+  that never fires load/error leaves "loading" after a 30 s ceiling; the export
+  busy flag is claimed before `await ensureExportSupport()`; a still-video export
+  revokes `pendingRevokeUrl` on both paths; the shortcuts modal closes on Escape
+  from any control, traps Tab and restores focus; the zoom menu is anchored left
+  at ≤380 px so it stays inside the viewport.
+- Proof: `red.log` 181 checks / 7 failures, `green1.log` 181/0, golden 200/200
+  exact, build JS 228,149 → 207,439 B and style 47,351 → 43,203 B,
+  `dist_smoke` hash `4135467496`, break-it 22/22, real flow 26/26 in Chromium
+  and Firefox with MP4 + WebM exports and no console errors.
+- Final gate set, three consecutive runs on 25 November (`gate-run1..3.log`,
+  47/47/47 min, identical runtime manifest `77db52c1245f9166`): G1–G21 PASS,
+  G23 16/16 each, G20 200/200 exact each, G5 181, G22 only the known V3/V4 rows
+  (run 1 also the known V5 Firefox 4K-drag row). One load-abort and one stopped
+  pre-freeze streak are kept and do not count (`manifest-drift.md`).
+- All 68 screenshots opened and described
+  (`docs/evidence/l3/screenshot-review.md`); against L2, 7 files are identical,
+  56 differ only inside the live canvas and 5 only in the status `NNms`.
+
+**L2 — completed (kept for reference)**
 
 - Dead CSS removed (−584 B) and one `gcScratchContext()` call replaces the two
   inline stage resets; a `rasterPixels()` helper replaces the repeated
@@ -276,11 +306,10 @@ and raw data are in `docs/evidence/p2-3/perf-log.md`.
 
 **Next steps**
 
-1. L3: fix and prove the audit findings S1–S6 (SVG escaping, load timeout,
-   export double-start, revoke leak, modal Escape/focus restore, 320 px
-   menubar), then audit closeout with three valid gate runs.
-2. V2 is PASS. After the lag round: V3 video control bar, V4 Output Size
-   controls enabled for video, V5 image hitches and closeout.
+1. L3 is PASS; the lag and performance round is finished at L3 (no V3–V5 work
+   belongs to it).
+2. V2 is PASS. Next: V3 video control bar, V4 Output Size controls enabled for
+   video, V5 image hitches and closeout.
 3. Owner hand-check: fresh reload in both themes, one real video over 100 MB,
    one phone; and the L1 items under HUMAN-CHECK below.
 4. After V5: P2-4 undo/redo/history, then P2-5 before/after finish and P2-6

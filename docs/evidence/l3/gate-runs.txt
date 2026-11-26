@@ -1,0 +1,4 @@
+attempt-1125-1244 invalid:load-abort (46 min)
+gate-run1.log valid (47 min, load 3.06)
+gate-run2.log valid (47 min, load 2.82)
+gate-run3.log valid (47 min, load 3.61)

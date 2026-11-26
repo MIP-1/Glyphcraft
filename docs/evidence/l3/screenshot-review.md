@@ -9,7 +9,7 @@ the files described are the committed `docs/evidence/l3/*.png`.
 
 Independently of the visual pass, `tools/l3_shots_compare.py` diffs every L3 PNG
 against the same-named L2 PNG pixel by pixel (`shot-compare.json` / `.md`). The
-result of run 1 of the final set:
+result for the final set (run 3):
 
 | class | files | meaning |
 |---|---|---|
@@ -24,15 +24,17 @@ authority. The 5 localized diffs are all the status readout:
 
 | file | L2 text | L3 text | crop |
 |---|---|---|---|
-| m1-g14-dark-640x360-half | `67ms` | `191ms` | `diff-crops/crop-m1-g14-dark-640x360-half.png` |
-| m1-g14-dark-640x360-peek | `67ms` | `191ms` | `diff-crops/crop-m1-g14-dark-640x360-peek.png` |
-| m1-g14-light-320x568-half | `64ms` | `118ms` | `diff-crops/crop-m1-g14-light-320x568-half.png` |
-| m1-g14-light-320x568-peek | `64ms` | `118ms` | `diff-crops/crop-m1-g14-light-320x568-peek.png` |
-| m1-g14-light-740x360-half | `42% 900×600 64ms` | `42% 900×600 118ms` | `diff-crops/crop-m1-g14-light-740x360-half.png` |
+| m1-g14-dark-640x360-half | `67ms` | `76ms` | `diff-crops/crop-m1-g14-dark-640x360-half.png` |
+| m1-g14-dark-640x360-peek | `67ms` | `76ms` | `diff-crops/crop-m1-g14-dark-640x360-peek.png` |
+| m1-g14-light-320x568-half | `70ms` | `72ms` | `diff-crops/crop-m1-g14-light-320x568-half.png` |
+| m1-g14-light-320x568-peek | `70ms` | `72ms` | `diff-crops/crop-m1-g14-light-320x568-peek.png` |
+| m1-g14-light-740x360-half | `42% 900×600 64ms` | `42% 900×600 77ms` | `diff-crops/crop-m1-g14-light-740x360-half.png` |
 
 The crops are stacked L2 over L3. In each one only the digits of the render time
 change; the surrounding pill, the zoom percentage, the dimensions, the borders
-and the background are identical.
+and the background are identical. The same 7/56/5 split (and the same five
+files) also holds when the final set is compared with the pre-freeze run 1
+copy, so the non-canvas part of the matrix is stable run to run.
 
 Theme note: menus are the inverse of the page by design (`style.css`, "Menus are
 the inverse of the page"), so a cream menu on the dark theme and a near-black
@@ -123,13 +125,13 @@ menu on the light theme are both correct.
 | m1-g14-dark-360x680-half | 360×680 dark, half sheet: canvas, status, wordmark, Export/Reset, search | menu/search/zoom/theme/panel toolbar fits |
 | m1-g14-dark-360x680-peek | 360×680 dark, peek: tall canvas, status + Export/Reset at the bottom | fits |
 | m1-g14-dark-412x800-half | 412×800 dark, empty state, "No image loaded", Open file | fits |
-| m1-g14-dark-640x360-half | 640×360 landscape dark, colour effect, half sheet; status `191ms` | Export row sits at the sheet edge as designed; the sheet is the scroll surface |
-| m1-g14-dark-640x360-peek | 640×360 landscape dark, peek: canvas + bottom status strip; `191ms` | fits |
-| m1-g14-light-320x568-half | 320×568 light, canvas + sheet (status `118ms`, wordmark, Export/Reset, search) | 320 is the tightest width; the toolbar still fits, no horizontal scrollbar |
-| m1-g14-light-320x568-peek | 320×568 light, peek, canvas + bottom strip; `118ms` | fits |
+| m1-g14-dark-640x360-half | 640×360 landscape dark, colour effect, half sheet; status `76ms` | Export row sits at the sheet edge as designed; the sheet is the scroll surface |
+| m1-g14-dark-640x360-peek | 640×360 landscape dark, peek: canvas + bottom status strip; `76ms` | fits |
+| m1-g14-light-320x568-half | 320×568 light, canvas + sheet (status `72ms`, wordmark, Export/Reset, search) | 320 is the tightest width; the toolbar still fits, no horizontal scrollbar |
+| m1-g14-light-320x568-peek | 320×568 light, peek, canvas + bottom strip; `72ms` | fits |
 | m1-g14-light-390x750-half | 390×750 light, canvas + sheet | fits |
 | m1-g14-light-390x750-peek | 390×750 light, peek | fits |
-| m1-g14-light-740x360-half | 740×360 light: FILE/VIEW/EDIT row, then search/zoom/theme/panel, readout `42% 900×600 118ms` at the right | two-row toolbar at this breakpoint, no clipping |
+| m1-g14-light-740x360-half | 740×360 light: FILE/VIEW/EDIT row, then search/zoom/theme/panel, readout `42% 900×600 77ms` at the right | two-row toolbar at this breakpoint, no clipping |
 
 ## Defects seen
 

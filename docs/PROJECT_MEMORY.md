@@ -39,7 +39,7 @@ P2-2 (2026-11-08/09, tag `P2-2-pass`, one commit): preview effects run in a clas
 
 P2-3 (2026-11-10/12, tag `P2-3-pass`, branch `p2-3-work` merged to `main`): audit, baseline and 200-case golden set (G20) tagged `P2-3-A-pass`; 850 MB video limit in its own constant and native-resolution video export with permanent G21, tagged `P2-3-B-pass`. Step 5 kept three measured changes (C1 `fxOil` allocations removed, median −22.6%; C2 palette parsed once per render, dither −85.3%; C4 one adjustment get/put, −11.0%/−17.5%) and rejected three (diffusion-buffer reuse measured slower, 4K preview-base cache <0.1%, render-key serialization 14–20 µs). C3 is the B4 correctness fix (`filterControls()` re-applies mode visibility; suite 169 → 170). Every kept change has identical hashes, G20 200/200, and a green suite. Three full gates PASS (G1–G21, G5 170 checks, G20 200 cases, G21 25 checks); 31/31 break-it; all 68 screenshots opened; runs 1 vs 2 pixel-identical outside canvas/status (0 px), one 2,124 px slider reflow between runs 2 and 3 (HUMAN-CHECK). Video export is always native size; image limit stays 40 MB.
 
-Lag/perf round L0-L3 (`docs/prompts/lag_performance_round.md`, 2026-11-20..24):
+Lag/perf round L0-L3 (`docs/prompts/lag_performance_round.md`, 2026-11-20..25):
 L0 measured lag, softness and memory and tagged `L0-pass`; L1 (`L1-pass`) made
 one effects buffer instead of four reads, fused posterize/duotone bit-identically
 and grew the preview backing store to the display up to 1920 px; L2 (`L2-pass`)
@@ -51,7 +51,9 @@ export double-start race, the still-export blob-URL leak, the shortcuts-modal
 Escape/focus/trap contract, and the clipped 320 px zoom menu) and left the rest
 open with reasons (`docs/evidence/l3/report.md`). G5 is **181** checks; G20
 stays 200/200 exact. L2 and L3 each have three consecutive valid gate runs and
-68 opened screenshots.
+68 opened screenshots (L3: 47/47/47 min, manifest `77db52c1245f9166`, run 1 also
+the known V5 Firefox 4K-drag row; the five non-canvas screenshot diffs against
+L2 are the status `NNms` digits).
 
 Video fix V2 (2026-11-14, tag `V2-pass`, `docs/evidence/v2/report.md`): the `MediaRecorder` capture export produced a 2.09 MB WebM with 0 decodable frames and 0.0 s duration. It is replaced by frame-by-frame WebCodecs encoding with vendored `mp4-muxer` 5.2.2 / `webm-muxer` 5.1.4 (MIT, classic-script builds loaded on demand, copied to `dist/vendor/`, SHA-256 in `vendor/README.md`). The size rule changed by owner decision: Original is native, presets/Custom/Fit apply; G21 keeps the native assertion and adds six preset assertions (25 → 31 checks). The muxers are shipped as generated classic scripts (`tools/vendor_muxers.py`, IIFE-wrapped) because dynamic `import()` of a file URL is blocked on `file://`; they are injected on demand. Three consecutive gate runs (2026-11-16): G1–G21 PASS, G22 red only on V3/V4 checks and one intermittent V5 Firefox hitch. G22 export subset is 16 checks (real MP4 + WebM, playhead, frames, duration, two seeks, fast start, progress/Cancel, Export Frame, audio note, restore). 36/36 matrix cells across both browsers and `dist`. Chromium cannot encode H.264 at 4K (MP4 disabled with a visible reason); neither browser encodes AAC (visible note, no silent audio drop). Firefox H.264 emits B-frames: mux in arrival order, DTS = i × frame duration, PTS = timestamp + 67 ms via `ctts`, rebuild `avcC` from in-band SPS/PPS. Chromium tags the sRGB canvas as full range (`yuvj420p`); the gate accepts `yuv420p`/`yuvj420p`.
 

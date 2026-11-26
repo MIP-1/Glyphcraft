@@ -3,19 +3,19 @@
     {
       "case": "smooth",
       "name": "chromium zero-effect control runs",
-      "detail": "p50=29.3ms fps=19.2 interval p50=49.8ms advance=5.0s",
+      "detail": "p50=31.9ms fps=16.6 interval p50=50.2ms advance=5.0s",
       "ok": true
     },
     {
       "case": "smooth",
       "name": "chromium light stack keeps playback fluid",
-      "detail": "p50=40.6ms(control 29.3 delta 11.3 budget 20.0) p95=55.6ms fps=14.8(control 19.2 ratio 0.8 budget 0.6) interval p50=79.2ms(control 49.8 extra 29.1 budget 50.0) longest_task=72ms pairs=[(12.5, 0.771, 15.6), (11.0, 0.789, 29.1), (11.3, 0.673, 43.8)]",
+      "detail": "p50=43.5ms(control 31.9 delta 10.9 budget 20.0) p95=58.9ms fps=14.4(control 16.6 ratio 0.9 budget 0.6) interval p50=66.5ms(control 50.2 extra 15.2 budget 50.0) longest_task=88ms pairs=[(11.9, 0.816, 16.3), (10.9, 0.867, 15.2), (10.6, 0.936, 15.2)]",
       "ok": true
     },
     {
       "case": "smooth",
       "name": "chromium light stack keeps input responsive",
-      "detail": "pause p90=51.4ms(control 43.1 delta 8.3 budget 150.0) max=59.9ms(control 43.6 delta 16.3 budget 300.0) mean=15.4/16.4 median=8.0/8.9 samples=[7.5, 9.4, 6.9, 6.4, 7.4, 7.8, 9.5, 6.9, 10.9, 6.8, 13.9, 59.9, 9.3, 7.7, 6.6, 54.7, 8.8, 51.4, 8.2, 7.1] control_samples=[37.5, 5.8, 43.6, 8.0, 7.9, 6.4, 6.0, 43.5, 9.9, 9.6, 15.3, 43.1, 7.6, 12.4, 6.4, 10.6, 5.4, 34.4, 6.5, 8.3]",
+      "detail": "pause p90=57.8ms(control 47.6 delta 10.2 budget 150.0) max=59.1ms(control 83.9 delta -24.8 budget 300.0) mean=23.5/18.3 median=9.1/9.0 samples=[6.9, 15.0, 9.1, 54.3, 57.8, 57.8, 7.9, 6.7, 10.7, 8.5, 58.2, 16.1, 8.9, 59.1, 7.0, 6.8, 5.2, 9.0, 56.6, 7.7] control_samples=[16.9, 8.7, 4.8, 11.4, 8.2, 9.2, 6.6, 8.8, 8.5, 9.2, 47.6, 43.5, 12.0, 6.8, 83.9, 7.3, 8.3, 11.2, 48.2, 5.8]",
       "ok": true
     },
     {
@@ -27,19 +27,19 @@
     {
       "case": "smooth",
       "name": "firefox zero-effect control runs",
-      "detail": "p50=65ms fps=15.0 interval p50=66ms advance=5.1s",
+      "detail": "p50=71ms fps=13.6 interval p50=73ms advance=5.1s",
       "ok": true
     },
     {
       "case": "smooth",
       "name": "firefox light stack keeps playback fluid",
-      "detail": "p50=78ms(control 65 delta 15 budget 30.0) p95=96ms fps=12.4(control 15.0 ratio 0.8 budget 0.6) interval p50=80ms(control 66 extra 16 budget 50.0) longest_task=0ms pairs=[(17, 0.785, 18), (15, 0.813, 16), (9, 0.88, 9)]",
+      "detail": "p50=89ms(control 71 delta 17 budget 30.0) p95=111ms fps=11.0(control 13.6 ratio 0.8 budget 0.6) interval p50=90ms(control 73 extra 17 budget 50.0) longest_task=0ms pairs=[(17, 0.814, 18), (18, 0.809, 17), (15, 0.833, 14)]",
       "ok": true
     },
     {
       "case": "smooth",
       "name": "firefox light stack keeps input responsive",
-      "detail": "pause p90=303.9ms(control 207.6 delta 96.3 budget 150.0) max=334.7ms(control 257.0 delta 77.7 budget 300.0) mean=223.6/173.3 median=232.3/171.5 samples=[151.8, 226.6, 234.8, 310.7, 166.4, 236.2, 157.4, 303.9, 334.7, 155.1, 156.2, 179.3, 231.8, 235.5, 230.4, 232.8, 236.4, 155.6, 294.1, 242.7] control_samples=[207.6, 142.4, 201.8, 137.1, 197.5, 138.9, 197.4, 127.4, 125.3, 149.6, 157.1, 148.1, 190.7, 185.9, 187.1, 257.0, 195.3, 133.0, 134.6, 253.1]",
+      "detail": "pause p90=351.1ms(control 252.1 delta 99.0 budget 150.0) max=400.0ms(control 296.8 delta 103.2 budget 300.0) mean=245.5/218.4 median=215.3/229.2 samples=[183.5, 259.2, 175.5, 191.7, 362.0, 195.0, 213.5, 278.3, 280.3, 289.4, 217.2, 351.1, 274.4, 191.1, 210.6, 280.0, 186.4, 185.6, 400.0, 184.3] control_samples=[235.9, 219.3, 224.8, 165.9, 230.4, 156.8, 230.6, 249.8, 239.1, 150.3, 156.0, 252.1, 240.7, 230.4, 225.7, 228.1, 264.8, 296.8, 150.0, 220.4]",
       "ok": true
     },
     {
@@ -113,98 +113,15 @@
     {
       "browser": "chromium",
       "label": "control",
-      "renders": 96,
+      "renders": 87,
       "longtasks": [
-        68,
-        92,
-        57,
-        57,
-        50
-      ],
-      "rvfc": 96,
-      "videoTime": 6.253,
-      "backing": [
-        1280,
-        720
-      ],
-      "paused": false,
-      "full": {
-        "w": 1280,
-        "h": 720
-      },
-      "preview": {
-        "w": 1280,
-        "h": 720,
-        "scale": 1
-      },
-      "wall": 5.0,
-      "fps": 19.2,
-      "p50": 29.5,
-      "p95": 40.6,
-      "interval_p50": 49.8,
-      "interval_p95": 82.6,
-      "late_share": 0.442,
-      "longest_task": 92,
-      "longtask_ms": 324,
-      "advance": 5.03
-    },
-    {
-      "browser": "chromium",
-      "label": "light",
-      "renders": 74,
-      "longtasks": [
-        66,
-        51,
-        49,
-        53,
-        72,
-        61,
-        60,
-        67,
-        58
-      ],
-      "rvfc": 74,
-      "videoTime": 6.216,
-      "backing": [
-        1280,
-        720
-      ],
-      "paused": false,
-      "full": {
-        "w": 1280,
-        "h": 720
-      },
-      "preview": {
-        "w": 1280,
-        "h": 720,
-        "scale": 1
-      },
-      "wall": 5.0,
-      "fps": 14.8,
-      "p50": 42,
-      "p95": 55.6,
-      "interval_p50": 65.4,
-      "interval_p95": 83.5,
-      "late_share": 0.932,
-      "longest_task": 72,
-      "longtask_ms": 537,
-      "advance": 5.0
-    },
-    {
-      "browser": "chromium",
-      "label": "control",
-      "renders": 90,
-      "longtasks": [
-        57,
+        108,
+        63,
         54,
-        62,
-        51,
-        137,
-        105,
-        53
+        57
       ],
-      "rvfc": 90,
-      "videoTime": 6.283,
+      "rvfc": 87,
+      "videoTime": 6.259,
       "backing": [
         1280,
         720
@@ -220,14 +137,14 @@
         "scale": 1
       },
       "wall": 5.0,
-      "fps": 18.0,
-      "p50": 29.2,
-      "p95": 50.5,
-      "interval_p50": 50.4,
-      "interval_p95": 83.4,
-      "late_share": 0.551,
-      "longest_task": 137,
-      "longtask_ms": 519,
+      "fps": 17.4,
+      "p50": 31.7,
+      "p95": 39.7,
+      "interval_p50": 50.2,
+      "interval_p95": 81.9,
+      "late_share": 0.605,
+      "longest_task": 108,
+      "longtask_ms": 282,
       "advance": 5.03
     },
     {
@@ -235,20 +152,41 @@
       "label": "light",
       "renders": 71,
       "longtasks": [
-        70,
-        63,
-        64,
+        50,
+        53,
+        50,
         54,
-        151,
-        52,
-        86,
-        71,
+        50,
+        50,
+        77,
+        91,
+        77,
+        60,
+        53,
+        57,
+        50,
         56,
-        63,
-        106
+        50,
+        58,
+        64,
+        51,
+        52,
+        51,
+        51,
+        51,
+        51,
+        59,
+        52,
+        50,
+        55,
+        50,
+        52,
+        51,
+        85,
+        50
       ],
       "rvfc": 71,
-      "videoTime": 6.257,
+      "videoTime": 6.237,
       "backing": [
         1280,
         720
@@ -265,25 +203,33 @@
       },
       "wall": 5.0,
       "fps": 14.2,
-      "p50": 40.2,
-      "p95": 64.9,
-      "interval_p50": 79.5,
-      "interval_p95": 99.7,
-      "late_share": 0.957,
-      "longest_task": 151,
-      "longtask_ms": 836,
-      "advance": 5.01
+      "p50": 43.6,
+      "p95": 58.9,
+      "interval_p50": 66.5,
+      "interval_p95": 100.0,
+      "late_share": 1.0,
+      "longest_task": 91,
+      "longtask_ms": 1811,
+      "advance": 5.0
     },
     {
       "browser": "chromium",
       "label": "control",
-      "renders": 113,
+      "renders": 83,
       "longtasks": [
-        59,
-        50
+        53,
+        98,
+        102,
+        73,
+        102,
+        79,
+        54,
+        52,
+        84,
+        62
       ],
-      "rvfc": 113,
-      "videoTime": 6.225,
+      "rvfc": 83,
+      "videoTime": 6.216,
       "backing": [
         1280,
         720
@@ -299,31 +245,164 @@
         "scale": 1
       },
       "wall": 5.0,
-      "fps": 22.6,
-      "p50": 29.3,
-      "p95": 35.8,
-      "interval_p50": 35.4,
-      "interval_p95": 81.6,
-      "late_share": 0.205,
-      "longest_task": 59,
-      "longtask_ms": 109,
+      "fps": 16.6,
+      "p50": 31.9,
+      "p95": 67.4,
+      "interval_p50": 50.1,
+      "interval_p95": 98.6,
+      "late_share": 0.549,
+      "longest_task": 102,
+      "longtask_ms": 759,
+      "advance": 5.0
+    },
+    {
+      "browser": "chromium",
+      "label": "light",
+      "renders": 72,
+      "longtasks": [
+        50,
+        52,
+        50,
+        51,
+        51,
+        52,
+        53,
+        51,
+        50,
+        52,
+        53,
+        51,
+        71,
+        85,
+        72,
+        55,
+        62,
+        60,
+        53,
+        51,
+        86,
+        50,
+        52,
+        56,
+        54,
+        51,
+        51,
+        50,
+        53
+      ],
+      "rvfc": 72,
+      "videoTime": 6.237,
+      "backing": [
+        1280,
+        720
+      ],
+      "paused": false,
+      "full": {
+        "w": 1280,
+        "h": 720
+      },
+      "preview": {
+        "w": 1280,
+        "h": 720,
+        "scale": 1
+      },
+      "wall": 5.0,
+      "fps": 14.4,
+      "p50": 42.8,
+      "p95": 55.9,
+      "interval_p50": 65.3,
+      "interval_p95": 83.8,
+      "late_share": 0.972,
+      "longest_task": 86,
+      "longtask_ms": 1628,
+      "advance": 5.01
+    },
+    {
+      "browser": "chromium",
+      "label": "control",
+      "renders": 78,
+      "longtasks": [
+        70,
+        74,
+        54,
+        120,
+        127,
+        111,
+        87,
+        80,
+        102,
+        51,
+        72
+      ],
+      "rvfc": 78,
+      "videoTime": 6.222,
+      "backing": [
+        1280,
+        720
+      ],
+      "paused": false,
+      "full": {
+        "w": 1280,
+        "h": 720
+      },
+      "preview": {
+        "w": 1280,
+        "h": 720,
+        "scale": 1
+      },
+      "wall": 5.0,
+      "fps": 15.6,
+      "p50": 32.9,
+      "p95": 82.8,
+      "interval_p50": 51.4,
+      "interval_p95": 111.9,
+      "late_share": 0.675,
+      "longest_task": 127,
+      "longtask_ms": 948,
       "advance": 5.01
     },
     {
       "browser": "chromium",
       "label": "light",
-      "renders": 76,
+      "renders": 73,
       "longtasks": [
-        50,
-        50,
-        68,
-        71,
+        52,
+        83,
         52,
         51,
-        51
+        75,
+        51,
+        53,
+        50,
+        55,
+        51,
+        56,
+        50,
+        53,
+        52,
+        56,
+        50,
+        55,
+        51,
+        51,
+        50,
+        57,
+        75,
+        74,
+        57,
+        66,
+        64,
+        50,
+        52,
+        88,
+        50,
+        50,
+        55,
+        53,
+        50
       ],
-      "rvfc": 76,
-      "videoTime": 6.319,
+      "rvfc": 73,
+      "videoTime": 6.321,
       "backing": [
         1280,
         720
@@ -339,22 +418,22 @@
         "scale": 1
       },
       "wall": 5.0,
-      "fps": 15.2,
-      "p50": 40.6,
-      "p95": 46.5,
-      "interval_p50": 79.2,
-      "interval_p95": 83.4,
-      "late_share": 0.933,
-      "longest_task": 71,
-      "longtask_ms": 393,
-      "advance": 5.05
+      "fps": 14.6,
+      "p50": 43.5,
+      "p95": 65.9,
+      "interval_p50": 66.6,
+      "interval_p95": 83.7,
+      "late_share": 0.986,
+      "longest_task": 88,
+      "longtask_ms": 1938,
+      "advance": 5.02
     },
     {
       "browser": "firefox",
       "label": "control",
-      "renders": 79,
+      "renders": 70,
       "longtasks": [],
-      "rvfc": 79,
+      "rvfc": 70,
       "videoTime": 6.273,
       "backing": [
         1280,
@@ -371,22 +450,86 @@
         "scale": 1
       },
       "wall": 5.0,
-      "fps": 15.8,
-      "p50": 61,
-      "p95": 79,
-      "interval_p50": 62,
-      "interval_p95": 79,
+      "fps": 14.0,
+      "p50": 69,
+      "p95": 88,
+      "interval_p50": 70,
+      "interval_p95": 91,
       "late_share": 1.0,
       "longest_task": 0,
       "longtask_ms": 0,
-      "advance": 5.04
+      "advance": 5.08
     },
     {
       "browser": "firefox",
       "label": "light",
-      "renders": 62,
+      "renders": 57,
       "longtasks": [],
-      "rvfc": 62,
+      "rvfc": 57,
+      "videoTime": 6.295,
+      "backing": [
+        1280,
+        720
+      ],
+      "paused": false,
+      "full": {
+        "w": 1280,
+        "h": 720
+      },
+      "preview": {
+        "w": 1280,
+        "h": 720,
+        "scale": 1
+      },
+      "wall": 5.0,
+      "fps": 11.4,
+      "p50": 86,
+      "p95": 110,
+      "interval_p50": 88,
+      "interval_p95": 113,
+      "late_share": 1.0,
+      "longest_task": 0,
+      "longtask_ms": 0,
+      "advance": 5.1
+    },
+    {
+      "browser": "firefox",
+      "label": "control",
+      "renders": 68,
+      "longtasks": [],
+      "rvfc": 68,
+      "videoTime": 6.337,
+      "backing": [
+        1280,
+        720
+      ],
+      "paused": false,
+      "full": {
+        "w": 1280,
+        "h": 720
+      },
+      "preview": {
+        "w": 1280,
+        "h": 720,
+        "scale": 1
+      },
+      "wall": 5.0,
+      "fps": 13.6,
+      "p50": 71,
+      "p95": 88,
+      "interval_p50": 73,
+      "interval_p95": 88,
+      "late_share": 1.0,
+      "longest_task": 0,
+      "longtask_ms": 0,
+      "advance": 5.1
+    },
+    {
+      "browser": "firefox",
+      "label": "light",
+      "renders": 55,
+      "longtasks": [],
+      "rvfc": 55,
       "videoTime": 6.305,
       "backing": [
         1280,
@@ -403,119 +546,23 @@
         "scale": 1
       },
       "wall": 5.0,
-      "fps": 12.4,
-      "p50": 78,
-      "p95": 102,
-      "interval_p50": 80,
-      "interval_p95": 104,
+      "fps": 11.0,
+      "p50": 89,
+      "p95": 111,
+      "interval_p50": 90,
+      "interval_p95": 111,
       "late_share": 1.0,
       "longest_task": 0,
       "longtask_ms": 0,
-      "advance": 5.09
+      "advance": 5.08
     },
     {
       "browser": "firefox",
       "label": "control",
-      "renders": 75,
-      "longtasks": [],
-      "rvfc": 75,
-      "videoTime": 6.252,
-      "backing": [
-        1280,
-        720
-      ],
-      "paused": false,
-      "full": {
-        "w": 1280,
-        "h": 720
-      },
-      "preview": {
-        "w": 1280,
-        "h": 720,
-        "scale": 1
-      },
-      "wall": 5.0,
-      "fps": 15.0,
-      "p50": 66,
-      "p95": 82,
-      "interval_p50": 66,
-      "interval_p95": 82,
-      "late_share": 1.0,
-      "longest_task": 0,
-      "longtask_ms": 0,
-      "advance": 5.07
-    },
-    {
-      "browser": "firefox",
-      "label": "light",
-      "renders": 61,
-      "longtasks": [],
-      "rvfc": 61,
-      "videoTime": 6.348,
-      "backing": [
-        1280,
-        720
-      ],
-      "paused": false,
-      "full": {
-        "w": 1280,
-        "h": 720
-      },
-      "preview": {
-        "w": 1280,
-        "h": 720,
-        "scale": 1
-      },
-      "wall": 5.0,
-      "fps": 12.2,
-      "p50": 81,
-      "p95": 96,
-      "interval_p50": 82,
-      "interval_p95": 96,
-      "late_share": 1.0,
-      "longest_task": 0,
-      "longtask_ms": 0,
-      "advance": 5.09
-    },
-    {
-      "browser": "firefox",
-      "label": "control",
-      "renders": 75,
-      "longtasks": [],
-      "rvfc": 75,
-      "videoTime": 6.273,
-      "backing": [
-        1280,
-        720
-      ],
-      "paused": false,
-      "full": {
-        "w": 1280,
-        "h": 720
-      },
-      "preview": {
-        "w": 1280,
-        "h": 720,
-        "scale": 1
-      },
-      "wall": 5.0,
-      "fps": 15.0,
-      "p50": 65,
-      "p95": 81,
-      "interval_p50": 66,
-      "interval_p95": 82,
-      "late_share": 1.0,
-      "longest_task": 0,
-      "longtask_ms": 0,
-      "advance": 5.09
-    },
-    {
-      "browser": "firefox",
-      "label": "light",
       "renders": 66,
       "longtasks": [],
       "rvfc": 66,
-      "videoTime": 6.273,
+      "videoTime": 6.284,
       "backing": [
         1280,
         720
@@ -533,9 +580,41 @@
       "wall": 5.0,
       "fps": 13.2,
       "p50": 74,
-      "p95": 92,
-      "interval_p50": 75,
-      "interval_p95": 97,
+      "p95": 98,
+      "interval_p50": 76,
+      "interval_p95": 98,
+      "late_share": 1.0,
+      "longest_task": 0,
+      "longtask_ms": 0,
+      "advance": 5.06
+    },
+    {
+      "browser": "firefox",
+      "label": "light",
+      "renders": 55,
+      "longtasks": [],
+      "rvfc": 55,
+      "videoTime": 6.305,
+      "backing": [
+        1280,
+        720
+      ],
+      "paused": false,
+      "full": {
+        "w": 1280,
+        "h": 720
+      },
+      "preview": {
+        "w": 1280,
+        "h": 720,
+        "scale": 1
+      },
+      "wall": 5.0,
+      "fps": 11.0,
+      "p50": 89,
+      "p95": 112,
+      "interval_p50": 90,
+      "interval_p95": 113,
       "late_share": 1.0,
       "longest_task": 0,
       "longtask_ms": 0,

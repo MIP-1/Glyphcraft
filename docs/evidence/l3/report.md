@@ -95,7 +95,7 @@ The theme-reload failure in `red.log` was a pre-existing reload/storage race:
 
 | Check | Result |
 |---|---|
-| suite (G5) | 181 checks, 0 failures (`green1.log`) |
+| suite (G5) | 181 checks, 0 failures (`green1.log`; re-run as `green2.log` after the 25 Nov reboot, also 181/0) |
 | golden | `GOLDEN CHECK 200 cases, seed 1592594996, 0 problem(s)` / **200/200 exact (0/255)** |
 | build | JS 228,149 → 207,439 bytes, 18 paths; `style.css` 47,351 → 43,203 |
 | dist smoke | source hash `4135467496` = dist hash, canvas 900×600, errors `[]` |
@@ -103,11 +103,55 @@ The theme-reload failure in `red.log` was a pre-existing reload/storage race:
 
 ## 7. Full gate, three consecutive runs
 
-GATE-RESULTS
+Final L3 gate set (`GATE_TASK=l3`, 25 November): **three consecutive valid
+runs**, `gate-run1..3.log`, 47/47/47 min, started at load 1.88/1.70/1.94 and
+validated at 3.06/2.82/3.61. Runtime manifest `77db52c1245f9166` (67 files) is
+identical after every run, including the aborted attempt between them.
+
+Every run: G1-G21 PASS, G23 `16 checks, 0 failure(s)`, G20 `200 cases, 0
+problem(s)` (200/200 exact), G5 `181 checks, 0 failures`.
+
+G22 (`video real flow`, 32 checks per browser) is red only on the known V3/V4/V5
+rows, listed exactly as the gate prints them:
+
+- `[seek] video control bar exists` (Chromium, Firefox)
+- `[seek] seek bar is a range input` (Chromium, Firefox)
+- `[seek] jump buttons meet 44px touch target` (Chromium, Firefox)
+- `[output] size controls are enabled for video` (Chromium, Firefox)
+
+Runs 2 and 3 have exactly those four per browser (8 rows). Run 1 has one extra
+Firefox row, the intermittent V5 machine item already recorded in `docs/GATE.md`:
+`[hitch] compare drag stays responsive on a 4K image with 6 effects`
+(`median 17.06, p95 33.38, max 33.80`; the row is in `gate_set.FIREFOX_KNOWN`
+for this reason). No other check failed in any run.
+
+Screenshot set digests: `9ae0afa45786a94c` (run 1), `be58220ebd5a416d` (run 2),
+`315b10080cb3332f` (run 3); 68 files each.
+
+Two attempts do not count. `attempt-1125-1244-load-abort.log`: aborted during
+G22 when the one-minute load stayed above 8.0 for three minutes (peak 9.20,
+owner's desktop). The pre-freeze streak (2 valid runs, `manifest-drift-*`) was
+stopped deliberately when the manifest changed: `tools/l3_shots_compare.py`,
+created and edited between the runs, sits inside the manifest glob even though
+the gate never runs it; the app/gate/test files were identical
+(`manifest-drift.md`). The streak was restarted with the tree frozen rather than
+explaining the drift away.
+
+Driver thresholds are unchanged from L2: quiet load < 3.0 for two minutes plus a
+clean frame canary to start, abort only above 8.0 for three minutes.
 
 ## 8. Screenshots
 
-SCREENSHOT-RESULTS
+All **68** PNGs of the final set were opened and described
+(`screenshot-review.md`, twelve labelled contact sheets plus full-resolution
+views for the menus and focus rings). `tools/l3_shots_compare.py` diffs them
+against the committed L2 set: **7 identical, 56 canvas-only, 5 localized**. Every
+localized diff is the status render-time text (`67ms -> 76ms`, `70ms -> 72ms`,
+`64ms -> 77ms`); the five stacked L2/L3 crops are in `diff-crops/` and show the
+pill, zoom percentage and dimensions unchanged. The same 7/56/5 split holds
+against the pre-freeze run 1 copy, so the non-canvas matrix is stable run to run.
+No layout defect was seen: no overlap, no cut label, complete focus rings,
+menus inside the viewport at 320/360/1280.
 
 ## 9. HUMAN-CHECK
 
@@ -128,5 +172,7 @@ SCREENSHOT-RESULTS
 
 `app.js` (timeout, export claim/release, revoke helper, modal), `engine.js` (XML
 escape), `style.css` (≤380 zoom menu anchor), `tests/test_suite.py` (seven new
-checks), `tests/gate/run_gate.py` (181), `tools/l3_realflow.py`,
-`tools/l3_breakit.py`, this directory.
+checks and a self-contained PNG fixture, because `/tmp` is tmpfs and a reboot
+had removed the old hand-made fixture), `tests/gate/run_gate.py` (181),
+`tools/l3_realflow.py`, `tools/l3_breakit.py`, `tools/l3_shots_compare.py`, this
+directory.

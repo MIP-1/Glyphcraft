@@ -3944,7 +3944,7 @@ moved. Four earlier attempts are kept as `attempt-*.log` and do not count. All
 (`docs/evidence/l2/screenshot-review.md`); against the final set only the live
 canvas and the status render-time digits differ.
 
-### L3 — audit, six fixes, closeout — STATUS: IN PROGRESS (2026-11-24)
+### L3 — audit, six fixes, closeout — STATUS: PASS (2026-11-25)
 
 The L3 audit started read-only (`docs/evidence/l3/audit-raw.md`, 20 security
 surfaces and 22 lifecycle/UI candidates with file:line). Six were reproduced as
@@ -3967,4 +3967,21 @@ expects 181. `golden_check.py` **200/200 exact (0/255)**; `npm run build` JS
 (`docs/evidence/l3/breakit.log`, `realflow.log`); MP4 and WebM both exported and
 both opened as `ftyp`/WebM containers, console errors `[]`.
 
-GATE-RESULTS-L3
+Final L3 gate set (`GATE_TASK=l3`, 25 November): **three consecutive valid
+runs**, `gate-run1..3.log`, 47/47/47 min, started at load 1.88/1.70/1.94,
+runtime manifest `77db52c1245f9166` (67 files) identical after each. Every run:
+G1–G21 PASS, G23 16/16, G20 200/200 exact, G5 181 checks, G22 red only on the
+four known per-browser V3/V4 rows (`[seek] video control bar exists`, `[seek]
+seek bar is a range input`, `[seek] jump buttons meet 44px touch target`,
+`[output] size controls are enabled for video`). Run 1 additionally hit the
+intermittent V5 Firefox 4K compare-drag hitch (p95 33.38 ms), the machine row
+already whitelisted in `tools/gate_set.py`; runs 2 and 3 carry exactly the eight
+V3/V4 rows. No other check failed.
+
+Two attempts do not count and are kept: one load-abort during G22 at load 9.20
+for three minutes (`attempt-1125-1244-load-abort.log`), and a pre-freeze 2/3
+streak stopped on purpose when the manifest changed because a diff tool was
+edited mid-streak (`manifest-drift.md`); the streak was restarted with the tree
+frozen. All 68 screenshots were opened and described
+(`docs/evidence/l3/screenshot-review.md`); against L2: 7 files identical, 56
+differ only in the live canvas, 5 only in the status render-time digits.
